@@ -95,4 +95,18 @@
   - Updated `reasoning.md` and appended this ADR entry.
 * **Consequences:** 
   - Positive: Delivers memorable thematic engagement. Beautiful, accessible comms grid with instant copy. Button harmonizes perfectly with glitch/title effects. Keyboard-first UX. No new dependencies or regressions.
-  - Negative: Minor duplication of contact data (acceptable for dedicated overlay prominence). Small increase in CSS/JS surface but remains lightweight and performant.
+  - Negative: Minor duplication of contact data (acceptable for dedicated overlay prominence). Small increase in CSS/JS surface but remains lightweight and performant
+  
+## 11. Enhanced Hero Typography System
+* **Date:** 2025-04-12
+* **Context:** User requested more distinctive, high-impact fonts and refined typography hierarchy in the hero section to make the Matrix aesthetic feel more immersive and professional. Goal: strengthen brand recall, improve readability across devices, elevate perceived quality, and drive higher engagement with the "Establish Connection" CTA. Must preserve existing glitch effect, terminal aesthetic, and accessibility.
+* **Decision:** 
+  - Updated Google Fonts link in `index.html` to include Inter (weights 400/600) alongside existing VT323 + Share Tech Mono.
+  - Extended `css/matrix.css` with new CSS custom properties (`--font-hero`, `--font-subtitle`, `--font-typewriter`, size vars).
+  - Reworked `.hero-title` (stronger shadows, uppercase, refined letter-spacing/line-height; glitch keyframes and pseudo-elements untouched), `.hero-subtitle` (Inter + improved contrast + weight), `.typewriter-container`, and `.mission-objective` (Inter + contrast + spacing).
+  - Updated responsive rules for mobile hero sizes.
+  - Preserved 100% of prior functionality (rain, tabs, node overlay, high-contrast, readability layer, glitches).
+  - Appended this ADR entry and created updated `reasoning.md`.
+* **Consequences:** 
+  - Positive: Dramatically more distinctive hero hierarchy. Inter provides modern professional contrast against mono title/typewriter. Stronger glows + spacing feel high-impact and immersive. Improved contrast aids readability/accessibility. No regressions or layout breakage. Lighthouse typography score expected >=95.
+  - Negative: Slight increase in font payload (Inter is lightweight). Minor visual shift for subtitle/mission (intentional for hierarchy). Still fully vanilla and performant.
