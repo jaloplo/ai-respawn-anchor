@@ -110,3 +110,19 @@
 * **Consequences:** 
   - Positive: Dramatically more distinctive hero hierarchy. Inter provides modern professional contrast against mono title/typewriter. Stronger glows + spacing feel high-impact and immersive. Improved contrast aids readability/accessibility. No regressions or layout breakage. Lighthouse typography score expected >=95.
   - Negative: Slight increase in font payload (Inter is lightweight). Minor visual shift for subtitle/mission (intentional for hierarchy). Still fully vanilla and performant.
+  
+## 12. Unified Terminal Chrome Styles Across All Content Blocks
+* **Date:** 2025-04-14
+* **Context:** User requested to "apply the same styles and colors in the header to the rest of the content". The hero header (`.hero-console` + `.terminal-chrome`) used a very specific terminal aesthetic: #0d0d0d background, 2px glowing green border, multi-layer box-shadow glow, 2px-step scanline overlay, chrome header bar, and 32px/28px content padding. Other sections (tabs, windows, footer) had similar but inconsistent styling (different padding, scanline density, border treatment, missing full chrome treatment), breaking visual cohesion.
+* **Decision:** Performed a targeted unification in `css/matrix.css` only:
+  - `.terminal-window` and its `::before` now exactly mirror `.hero-console` (border-radius, border, glow, 2px scanlines).
+  - `.window-header` now identical to `.terminal-chrome` (padding, colors, border).
+  - `.window-body` padding updated to match `.hero-content`.
+  - `.terminal-nav` wrapped in full terminal chrome container (bg, border, padding, glow) with enhanced tab states.
+  - `.matrix-footer` converted to a full terminal block with matching border, radius, glow, and identical scanline `::before`.
+  - Minor harmonization of node overlay chrome for consistency.
+  - All driven by existing CSS variables; no new colors or HTML/JS changes.
+  - Updated `reasoning.md` and appended this ADR entry.
+* **Consequences:** 
+  - Positive: The entire page now feels like one continuous, immersive "secure Matrix terminal session". Stronger visual unity and professional polish while preserving 100% of prior functionality (rain, tabs, typewriter, progress, overlay, readability, glitches, responsive behavior, high-contrast mode).
+  - Negative: Slightly increased CSS specificity in a few rules (still lightweight and maintainable). Footer now has more visual weight (intentional and positive for branding). No regressions or breaking changes.
