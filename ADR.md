@@ -25,3 +25,12 @@
 * **Context:** Need interactive terminal-style windows/tabs.
 * **Decision:** Tab navigation with active states. Typewriter effect on load. Animated progress bars triggered on section reveal. Click-to-scan flash effects. Keyboard support and Konami/matrix easter egg for delight.
 * **Consequences:** Feels alive and "hacker terminal"-like. Improves UX without overcomplicating the retro aesthetic.
+
+## 5. Enhanced Terminal Typography & Readability Layer
+* **Date:** 2025-04-06
+* **Context:** User requested improved typography hierarchy, line spacing, and contrast for long-form content in terminal windows to reduce eye strain while preserving the Matrix cyberpunk aesthetic. Requirements included CSS variables, `.readable-text` classes, scan-grid overlays, and a keyboard-toggled high-contrast mode.
+* **Decision:** Extended `css/matrix.css` with new CSS custom properties (`--line-height-readable`, `--letter-spacing-mono`, `--grid-opacity`), added `.readable-text` utility and global paragraph/list rules for line-height ≥1.6 and tuned monospace spacing. Introduced subtle grid overlay via `::before` pseudo-element on `.window-body` (z-index 0 to stay behind text). Updated `index.html` to apply `readable-text` class to all `window-body` and key content paragraphs. Extended `js/matrix.js` with `initReadabilityToggle()` and `toggleHighContrastMode()` functions; bound to '/' key (reassigned tab cycling to ']' to prevent conflict). High-contrast mode boosts contrast via brighter greens and stronger text-shadows while keeping palette intact.
+* **Consequences:** 
+  - Positive: Significantly improved scanability and readability for dense content without breaking retro terminal feel. Subtle grid adds visual depth. Toggle provides user control and meets all acceptance criteria. Backward compatible.
+  - Negative: Minor increase in CSS specificity; keyboard shortcut change may require user re-learning for tab navigation (documented in console). Grid overlay requires careful opacity tuning to avoid contrast loss.
+

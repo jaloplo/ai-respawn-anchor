@@ -7,6 +7,39 @@
     --matrix-gray: #1a1a1a;
     --terminal-bg: #0d0d0d;
     --glow: 0 0 5px var(--matrix-green), 0 0 10px var(--matrix-green);
+
+    /* Enhanced Typography & Readability Variables */
+    --font-size-sm: 11px;
+    --font-size-base: 13px;
+    --font-size-md: 14px;
+    --font-size-lg: 15px;
+    --line-height-readable: 1.65;
+    --letter-spacing-mono: 0.4px;
+    --grid-opacity: 0.035;
+}
+
+/* High-contrast / enhanced readability mode overrides (preserves green palette) */
+.high-contrast {
+    --matrix-green: #00ff9f;
+    --matrix-dark-green: #00ff66;
+    --line-height-readable: 1.78;
+    --letter-spacing-mono: 0.55px;
+}
+
+.high-contrast .window-body,
+.high-contrast p,
+.high-contrast li,
+.high-contrast .clearance-body,
+.high-contrast .initiative p,
+.high-contrast .log-entry li,
+.high-contrast .mission-objective p {
+    text-shadow: 0 0 4px var(--matrix-green), 0 0 10px var(--matrix-green);
+}
+
+.high-contrast p,
+.high-contrast li,
+.high-contrast .clearance-body {
+    font-size: 14px;
 }
 
 * {
@@ -20,7 +53,7 @@ body {
     background-color: var(--matrix-black);
     color: var(--matrix-green);
     overflow-x: hidden;
-    line-height: 1.4;
+    line-height: 1.5;
 }
 
 /* Matrix Digital Rain Background */
@@ -265,6 +298,34 @@ body {
 
 .window-body {
     padding: 18px;
+    position: relative;
+}
+
+/* Subtle scan-grid background overlay for readability (behind text, preserves contrast) */
+.window-body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(rgba(0, 255, 65, var(--grid-opacity)) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 65, var(--grid-opacity)) 1px, transparent 1px);
+    background-size: 16px 16px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Readable text utility classes and improved typography for paragraphs/lists */
+.readable-text {
+    line-height: var(--line-height-readable);
+    letter-spacing: var(--letter-spacing-mono);
+}
+
+p, li, .readable-text p, .readable-text li, .clearance-body, .initiative p, .log-entry li, .mission-objective p {
+    line-height: var(--line-height-readable);
+    letter-spacing: var(--letter-spacing-mono);
 }
 
 /* Initiatives */

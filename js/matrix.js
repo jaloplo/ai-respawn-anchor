@@ -6,6 +6,7 @@
  * - Canvas-based digital rain background
  * - Animated progress bars on skill section reveal
  * - Subtle terminal interactions
+ * - Enhanced readability / high-contrast mode toggle (via '/' key)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -14,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMatrixRain();
     initProgressBarAnimation();
     initTerminalInteractions();
+    initReadabilityToggle();
 });
 
 /**
@@ -93,9 +95,9 @@ function initTabNavigation() {
         });
     });
 
-    // Keyboard support for tabs
+    // Keyboard support for tabs (use ']' key to avoid conflict with readability toggle on '/')
     document.addEventListener('keydown', (e) => {
-        if (e.key === '/' && document.activeElement.tagName === 'BODY') {
+        if (e.key === ']' && document.activeElement.tagName === 'BODY') {
             e.preventDefault();
             const activeTab = document.querySelector('.tab-btn.active');
             const nextTab = activeTab.nextElementSibling || tabs[0];
@@ -241,6 +243,48 @@ function animateProgressBars() {
 }
 
 /**
+ * Enhanced readability / high-contrast mode toggle
+ * Toggles .high-contrast on body for improved line-height, contrast, and grid visibility
+ * while preserving the green phosphor palette.
+ */
+function initReadabilityToggle() {
+    const body = document.body;
+
+    // Keyboard shortcut: '/' toggles enhanced readability mode
+    document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement.tagName === 'BODY') {
+            e.preventDefault();
+            toggleHighContrastMode();
+        }
+    });
+
+    // Optional: expose toggle via console / API
+    console.log('%c[MATRIX] Press "/" to toggle enhanced readability / high-contrast mode.', 'color:#00cc33; font-size:9px');
+}
+
+function toggleHighContrastMode() {
+    const body = document.body;
+    const isEnabled = body.classList.toggle('high-contrast');
+
+    // Optional visual feedback: brief flash on status dots
+    document.querySelectorAll('.status-dot').forEach(dot => {
+        const originalShadow = dot.style.boxShadow || '0 0 6px #00ff41';
+        dot.style.boxShadow = isEnabled 
+            ? '0 0 18px #00ff9f, 0 0 32px rgba(0, 255, 159, 0.6)' 
+            : originalShadow;
+        
+        setTimeout(() => {
+            if (!body.classList.contains('high-contrast')) {
+                dot.style.boxShadow = '0 0 6px #00ff41';
+            }
+        }, 650);
+    });
+
+    // Log state for debugging
+    console.log(`%c[MATRIX] Enhanced readability mode: ${isEnabled ? 'ON' : 'OFF'}`, 'color:#00cc33; font-size:9px');
+}
+
+/**
  * Additional terminal interactions
  */
 function initTerminalInteractions() {
@@ -339,7 +383,7 @@ function initTerminalInteractions() {
         });
     }
 
-    console.log('%c[MATRIX] Terminal initialized. Type "matrix" or use Konami code for glitch mode.', 'color:#00cc33; font-size:9px');
+    console.log('%c[MATRIX] Terminal initialized. Type "matrix" or use Konami code for glitch mode. Press "/" for readability mode.', 'color:#00cc33; font-size:9px');
 }
 
 /**
@@ -392,5 +436,10 @@ window.MATRIX_TERMINAL = {
     switchTab: (tabName) => {
         const tab = document.querySelector(`[data-target="${tabName}"]`);
         if (tab) tab.click();
+    },
+    toggleReadability: () => {
+        const body = document.body;
+        body.classList.toggle('high-contrast');
+        console.log('%c[MATRIX] Readability toggled via API.', 'color:#00cc33; font-size:9px');
     }
 };
