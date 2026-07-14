@@ -530,66 +530,79 @@ body {
 }
 
 /* ============================================
-   FEATURE 2: TERMINAL WINDOW ACCENT IMAGES
-   Small thematic icons next to initiatives & logs
-   Desktop only, hover glitch/scale, glow border
+   INITIATIVES LAYOUT: Pictures on RIGHT (1/3)
+   Description LEFT. Soft green overlay layer.
    ============================================ */
-.initiative,
-.log-entry {
-    margin-bottom: 26px;
-    padding-bottom: 18px;
+.initiative {
+    margin-bottom: 32px;
+    padding-bottom: 22px;
     border-bottom: 1px dashed var(--text-faint);
     position: relative;
+    display: flex;
+    flex-direction: row;
+    gap: 24px;
+    align-items: flex-start;
 }
 
-.initiative:last-child,
-.log-entry:last-child {
+.initiative:last-child {
     border-bottom: none;
     margin-bottom: 0;
     padding-bottom: 0;
 }
 
-/* Accent image styling */
-.accent-img {
-    display: none; /* hidden by default, shown on desktop */
-    float: right;
-    width: 72px;
-    height: 72px;
-    object-fit: cover;
-    margin: 0 0 8px 16px;
+.initiative-text {
+    flex: 2;
+    min-width: 0;
+}
+
+.initiative-image {
+    flex: 1;
+    max-width: 34%; /* one-third best fit for visual balance */
+    position: relative;
+}
+
+.initiative-example {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 168px;
+    object-fit: cover; /* adapt: shows focused piece of the screenshot for better visual impact */
+    object-position: center 20%; /* slight focus adjustment to capture key content area */
     border: 1px solid var(--matrix-green);
-    box-shadow: 0 0 4px rgba(0, 255, 65, 0.5);
-    opacity: 0.85;
+    box-shadow: 0 0 6px rgba(0, 255, 65, 0.6), 0 0 14px rgba(0, 255, 65, 0.3);
+    border-radius: 2px;
+    opacity: 0.92;
     transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s;
-    image-rendering: crisp-edges;
-    z-index: 2;
+    image-rendering: -webkit-optimize-contrast;
 }
 
-/* Show only on desktop >768px */
-@media (min-width: 769px) {
-    .accent-img {
-        display: block;
-    }
+/* VERY SOFT SMOOTH GREEN LAYER on initiative pictures */
+.initiative-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 255, 65, 0.055) 0%,
+        rgba(0, 255, 65, 0.035) 45%,
+        rgba(0, 255, 65, 0.025) 100%
+    );
+    border-radius: 2px;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    z-index: 1;
 }
 
-/* Hover: subtle Matrix glitch + scale */
-.accent-img:hover {
-    transform: scale(1.08);
-    box-shadow: 0 0 8px #00ff41, 0 0 14px rgba(0, 255, 65, 0.7);
+.initiative-example:hover {
+    transform: scale(1.01);
+    box-shadow: 0 0 10px #00ff41, 0 0 22px rgba(0, 255, 65, 0.5);
     opacity: 1;
-    animation: accent-glitch 0.35s linear;
 }
 
-@keyframes accent-glitch {
-    0% { transform: scale(1.08) translate(0); }
-    20% { transform: scale(1.08) translate(-1px, 1px); }
-    40% { transform: scale(1.08) translate(1px, -1px); }
-    60% { transform: scale(1.08) translate(-1px, -1px); }
-    80% { transform: scale(1.08) translate(1px, 1px); }
-    100% { transform: scale(1.08) translate(0); }
-}
-
-.section-sub {
+.initiative .section-sub {
     font-family: var(--font-terminal);
     font-size: 17px;
     color: var(--matrix-green);
@@ -619,6 +632,25 @@ body {
     border-bottom: 1px dashed var(--text-faint);
 }
 
+.log-entry:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.log-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.log-title-group {
+    flex: 1;
+    min-width: 0;
+}
+
 .log-timestamp {
     font-family: var(--font-terminal);
     font-size: 13px;
@@ -631,13 +663,34 @@ body {
     color: var(--matrix-green);
     font-weight: 600;
     margin-bottom: 2px;
+    line-height: 1.2;
 }
 
 .log-company {
     font-size: 13px;
     color: var(--text-dim);
-    margin-bottom: 10px;
+    margin-bottom: 0;
     letter-spacing: 1px;
+}
+
+/* NO GREEN BORDER on company logos (per request) */
+.company-logo {
+    flex-shrink: 0;
+    width: 78px;
+    height: auto;
+    max-height: 52px;
+    object-fit: contain;
+    /* green border removed */
+    background: #0a0a0a;
+    padding: 4px;
+    align-self: flex-start;
+    margin-top: 2px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.company-logo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 3px rgba(0, 255, 65, 0.25); /* very subtle, no strong green border/glow */
 }
 
 /* Capabilities Narrative (qualitative replacement for removed skill matrices) */
@@ -864,7 +917,22 @@ body {
         padding: 12px 14px;
     }
 
-    /* Feature 2: hide accent images on mobile */
+    /* Stack initiatives on mobile: text first, image below */
+    .initiative {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .initiative-image {
+        max-width: 100%;
+        order: 2; /* image after text */
+    }
+    
+    .initiative-example {
+        max-height: 140px;
+    }
+
+    /* hide accent images on mobile */
     .accent-img {
         display: none !important;
     }
@@ -1215,6 +1283,7 @@ body::after {
     outline: 2px solid #fff;
     outline-offset: 2px;
 }
+
 /* ============================================
    SVG ACCENT ICON SUPPORT (for initiative SVGs replacing images)
    Ensures gear, bot, MS-logo SVGs behave exactly like .accent-img
@@ -1253,4 +1322,17 @@ svg.accent-img:hover {
     box-shadow: 0 0 8px #00ff41, 0 0 14px rgba(0, 255, 65, 0.7);
     opacity: 1;
     animation: accent-glitch 0.35s linear;
+}
+
+/* Remove legacy accent-img float rules conflict for new structures (keep for any remaining SVGs if used elsewhere) */
+.initiative .accent-img,
+.log-entry .accent-img {
+    display: none !important;
+}
+
+/* Desktop prominence for initiative examples (refined for 1/3 layout) */
+@media (min-width: 769px) {
+    .initiative-image {
+        max-width: 34%;
+    }
 }

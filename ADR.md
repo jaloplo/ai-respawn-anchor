@@ -153,3 +153,32 @@
   - Positive: Dramatically richer first-impression cinematic depth (hero), improved scannability/narrative feel (accents), stronger "secure node" conversion moment (overlay bg), instantly prestigious credential recognition (badges). All images royalty-free from reliable CDNs, <100KB, fully responsive, WCAG contrast preserved, hover effects match existing glitch patterns. Zero regressions to prior features.
   - Negative: Minor increase in HTML size and one additional image request per section (mitigated by CDN caching and mobile hiding). Slight CSS surface growth but remains lightweight and maintainable via existing variables. No new dependencies or performance impact.
 
+## 15. Assets Integration: Company Logos + Prominent Initiative Examples
+* **Date:** 2025-04-19
+* **Context:** User requested to inspect the "assets" folder and map each image by filename to the corresponding experience item (company logos) and initiative (example showcases). Requirements: Company logos must appear on the right side of each experience entry at the same visual level as the title/role. Initiative examples must be given more visual relevance to clearly demonstrate "what it is" (prominent block images below titles, not small decorative floats).
+* **Decision:** 
+  - Used `read_folder` on assets/ to discover 8 images and mapped them precisely:
+    - Logos: ayesa-logo.jpg (AYESA), avolta-logo.jpg (AVOLTA), avanade-logo.jpg (AVANADE x2), netpoint-logo.jpg (NETPOINT).
+    - Examples: m365-message-report-example-01.png, ai-crating-table-showcase-01.png, m365-appcontainers-showcase-01.png, me-spe-powershell-commands-showcase-01.png.
+  - **index.html**: Restructured each `.log-entry` with new `.log-header` flex container (`.log-title-group` + `<img class="company-logo">`). Inserted `<img class="initiative-example">` directly after every initiative `<h3>` (before description). Preserved all original content, bullets, links, and sections.
+  - **css/matrix.css**: Appended targeted rules for `.log-header` (flex + space-between), `.company-logo` (right-aligned, contained, bordered/glow, hover), `.initiative-example` (block, prominent width ~620px desktop, strong border/glow, hover lift). Added mobile stacking + cleanup to suppress legacy accent floats inside these blocks. All inherits existing Matrix vars, scanlines, glows, and unified chrome.
+  - No JS, no content changes, no regressions to rain/tabs/overlay/keyboard/typography.
+* **Consequences:** 
+  - Positive: Exact visual fulfillment — logos now sit at title level on the right; initiative examples are far more prominent and self-explanatory. Strengthens professional credibility and "show, don't just tell". Clean, responsive, fully local assets. Maintains 100% of prior Matrix terminal immersion and ADR #1-14 invariants.
+  - Negative: Minor HTML restructuring (acceptable). Slight increase in CSS surface (still lightweight). Avanade logo reused for two roles (historically accurate). 
+
+## 16. Initiative Pictures Layout Refinement + Company Logos Border Removal + Soft Green Overlay Layer
+* **Date:** 2025-04-20
+* **Context:** User requested three targeted visual refinements to the existing assets-integrated portfolio (ADR #15): (1) Remove the green border from all company logos in the experience section for a cleaner professional look. (2) Reposition initiative pictures to the right side of each entry, occupying approximately one-third of the column width (best visual fit), with description text on the left. Adapt image sizing and focus (via object-fit/cover + positioning) to show the entire picture or a focused piece. (3) Apply a very soft and smooth green layer/tint over the initiative pictures.
+* **Decision:** Performed targeted modifications using WORKFLOW B:
+  - `index.html`: Restructured each `.initiative` block into a flex row containing `.initiative-text` (left, flex:2) and `.initiative-image` (right, flex:1) wrappers around the existing `<img class="initiative-example">`. Preserved all content, links, and experience logo markup.
+  - `css/matrix.css`: 
+    - Removed `border` and strong glow from `.company-logo` (kept minimal padding + subtle hover).
+    - Added flex rules to `.initiative` (`display:flex; flex-direction:row; gap:24px`), `.initiative-text {flex:2}`, `.initiative-image {flex:1; max-width:34%; position:relative}`.
+    - Updated `.initiative-example` for `object-fit:cover`, `object-position:center 20%`, constrained max-height, and refined border.
+    - Added `.initiative-image::after` pseudo-element with very low-opacity green linear-gradient + `mix-blend-mode:screen` for the soft smooth layer.
+    - Added responsive media query to stack vertically on mobile.
+  - No JS or content changes. Preserved unified terminal chrome, Matrix palette, rain, tabs, overlays, readability, and all prior features.
+* **Consequences:** 
+  - Positive: Cleaner, border-free company logos. Balanced two-column initiative layout (text left, ~1/3 image right) with adapted focus for visual impact. Extremely subtle green overlay respects the phosphor aesthetic without overpowering text. Fully responsive (stacks on mobile). Strengthens "show, don't tell" while maintaining professional terminal feel. Zero regressions.
+  - Negative: Minor HTML restructuring (acceptable). Slight CSS surface increase (still lightweight and maintainable via existing vars). Image cropping may hide edge details in some screenshots (intentional for focus).
