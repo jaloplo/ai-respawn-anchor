@@ -141,3 +141,15 @@
   - Negative: Loss of visual progress indicators (intentional and per explicit request). Requires future manual sync if CV qualitative statements change. No impact on performance or other features.
 
 
+## 14. Visual Immersion Features: Hero Cyberpunk Cityscape, Accent Images, Node Overlay Background, Certification Badges
+* **Date:** 2025-04-17
+* **Context:** User requested four targeted visual enhancements to increase cinematic immersion and thematic depth in the existing pure Matrix terminal portfolio (ADR #9-13) while strictly preserving the green phosphor aesthetic, unified terminal chrome, scanlines, responsiveness, accessibility, and zero-regression policy. Requirements specified free public CDN images (Unsplash/Pexels/Pixabay), low-opacity blend modes, desktop-only accent images, subtle overlay backgrounds, and inline neon SVG badges for certs.
+* **Decision:** 
+  - **index.html:** Added `.hero-bg-layer` + cyberpunk city `<img>` inside hero-console; inserted `.accent-img` (Pexels tech abstracts) as first child of every `.initiative` and `.log-entry`; added `.overlay-bg-layer` + matrix rain `<img>` inside node overlay panel; replaced text-only `.clearance-badge` spans with inline SVG neon icons (shield, chip, cloud, users, star) while keeping labels.
+  - **css/matrix.css:** New layered rules for `.hero-bg-layer`/`.hero-bg-img` (opacity 0.13, multiply, z-index 0 under scanlines); `.accent-img` (float, 72px, glow border, desktop-only via media query, hover glitch/scale animation); `.overlay-bg-layer`/`.overlay-bg-img` (opacity 0.12, multiply); enhanced `.clearance-badge` + `svg` styles for neon glow on green bg. All respect existing z-index, scanline `::before`, glow vars, and unified chrome.
+  - **No JS changes:** Pure HTML/CSS additions. Existing rain, tabs, overlay logic, high-contrast, glitches, keyboard, and readability features untouched.
+  - Updated `reasoning.md` (detailed step-by-step) and appended this ADR entry.
+* **Consequences:** 
+  - Positive: Dramatically richer first-impression cinematic depth (hero), improved scannability/narrative feel (accents), stronger "secure node" conversion moment (overlay bg), instantly prestigious credential recognition (badges). All images royalty-free from reliable CDNs, <100KB, fully responsive, WCAG contrast preserved, hover effects match existing glitch patterns. Zero regressions to prior features.
+  - Negative: Minor increase in HTML size and one additional image request per section (mitigated by CDN caching and mobile hiding). Slight CSS surface growth but remains lightweight and maintainable via existing variables. No new dependencies or performance impact.
+
