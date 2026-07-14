@@ -1,0 +1,11 @@
+node_modules/
+
+data/*.md
+
+.agent-audit.jsonl
+.agent-memory.md
+
+feature.md
+instructions.md
+proposals.md
+reasoning.md

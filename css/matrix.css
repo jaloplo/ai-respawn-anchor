@@ -1,0 +1,544 @@
+/* Matrix Aesthetic - The Matrix Terminal Portfolio */
+:root {
+    --matrix-green: #00ff41;
+    --matrix-dark-green: #00cc33;
+    --matrix-black: #0a0a0a;
+    --matrix-dark: #111111;
+    --matrix-gray: #1a1a1a;
+    --terminal-bg: #0d0d0d;
+    --glow: 0 0 5px var(--matrix-green), 0 0 10px var(--matrix-green);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', 'Consolas', monospace;
+    background-color: var(--matrix-black);
+    color: var(--matrix-green);
+    overflow-x: hidden;
+    line-height: 1.4;
+}
+
+/* Matrix Digital Rain Background */
+#matrix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+#matrix-canvas {
+    display: block;
+}
+
+/* Main Container */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Retro Terminal Styles */
+.terminal-header {
+    background: linear-gradient(#1f1f1f, #0a0a0a);
+    border: 1px solid var(--matrix-green);
+    border-bottom: none;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--glow);
+}
+
+.terminal-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.control {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid #333;
+}
+
+.control.red { background: #ff5f56; }
+.control.yellow { background: #ffbd2e; }
+.control.green { background: #27c93f; }
+
+.terminal-title {
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 1px;
+}
+
+.terminal-body {
+    background: var(--terminal-bg);
+    border: 1px solid var(--matrix-green);
+    border-top: none;
+    padding: 20px;
+    box-shadow: var(--glow);
+    margin-bottom: 20px;
+}
+
+/* Hero Terminal */
+.hero-terminal {
+    margin-bottom: 30px;
+}
+
+.typewriter {
+    font-size: 15px;
+    color: var(--matrix-green);
+    min-height: 22px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 3px var(--matrix-green);
+}
+
+.connection-status {
+    font-size: 13px;
+    color: #00cc33;
+    margin-bottom: 18px;
+}
+
+.blink {
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.main-title {
+    margin: 15px 0 10px;
+    border-left: 4px solid var(--matrix-green);
+    padding-left: 15px;
+}
+
+.main-title h1 {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-shadow: var(--glow);
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #00cc33;
+    letter-spacing: 2px;
+}
+
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    background: rgba(0, 255, 65, 0.08);
+    padding: 4px 12px;
+    border: 1px solid var(--matrix-green);
+    margin: 15px 0;
+    box-shadow: 0 0 8px rgba(0, 255, 65, 0.3);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--matrix-green);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--matrix-green);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.mission-objective {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #00cc33;
+}
+
+.mission-objective .label {
+    font-size: 11px;
+    color: #00cc33;
+    display: block;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+.mission-objective p {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 680px;
+}
+
+/* Navigation Tabs */
+.terminal-nav {
+    margin-bottom: 15px;
+}
+
+.nav-label {
+    font-size: 11px;
+    color: #00cc33;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid #00cc33;
+    padding-bottom: 4px;
+}
+
+.tab-btn {
+    background: transparent;
+    border: 1px solid var(--matrix-green);
+    color: var(--matrix-green);
+    font-family: inherit;
+    font-size: 12px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.5px;
+}
+
+.tab-btn:hover {
+    background: rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 6px var(--matrix-green);
+}
+
+.tab-btn.active {
+    background: var(--matrix-green);
+    color: var(--matrix-black);
+    font-weight: bold;
+    box-shadow: var(--glow);
+}
+
+/* Terminal Windows */
+.terminal-window {
+    display: none;
+    background: var(--terminal-bg);
+    border: 1px solid var(--matrix-green);
+    margin-bottom: 25px;
+    box-shadow: var(--glow);
+}
+
+.terminal-window.active {
+    display: block;
+}
+
+.window-header {
+    background: #1a1a1a;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--matrix-green);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.window-title {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.window-status {
+    font-size: 10px;
+    background: rgba(0, 255, 65, 0.15);
+    padding: 1px 8px;
+    border: 1px solid var(--matrix-green);
+}
+
+.window-body {
+    padding: 18px;
+}
+
+/* Initiatives */
+.initiative {
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed #00cc33;
+}
+
+.initiative:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.initiative h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: #00ff41;
+    text-shadow: 0 0 3px var(--matrix-green);
+}
+
+.initiative p {
+    font-size: 13px;
+    line-height: 1.55;
+    margin-bottom: 6px;
+}
+
+.initiative .meta {
+    font-size: 10px;
+    color: #00cc33;
+    letter-spacing: 1px;
+}
+
+.initiative .meta a {
+    color: #00ff41;
+    text-decoration: underline;
+}
+
+/* Experience Logs */
+.log-entry {
+    margin-bottom: 24px;
+    padding-left: 12px;
+    border-left: 3px solid var(--matrix-green);
+}
+
+.log-entry:last-child {
+    margin-bottom: 0;
+}
+
+.timestamp {
+    font-size: 11px;
+    color: #00cc33;
+    margin-bottom: 3px;
+    letter-spacing: 0.5px;
+}
+
+.role {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #00ff41;
+}
+
+.log-entry ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.log-entry li {
+    font-size: 13px;
+    margin-bottom: 4px;
+    position: relative;
+    padding-left: 14px;
+}
+
+.log-entry li:before {
+    content: ">";
+    position: absolute;
+    left: 0;
+    color: var(--matrix-green);
+}
+
+/* Skill Matrices */
+.skill-matrix {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.skill-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.skill-name {
+    width: 160px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+.progress-container {
+    flex: 1;
+    height: 14px;
+    background: #1a1a1a;
+    border: 1px solid #00cc33;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(to right, #00ff41, #00cc33);
+    box-shadow: 0 0 8px var(--matrix-green);
+    transition: width 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.skill-value {
+    font-size: 11px;
+    width: 110px;
+    text-align: right;
+    color: #00cc33;
+    font-family: monospace;
+}
+
+/* Certifications */
+.clearance {
+    margin-bottom: 18px;
+    border: 1px solid #00cc33;
+    background: rgba(0, 255, 65, 0.03);
+}
+
+.clearance-header {
+    background: #1a1a1a;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: bold;
+    border-bottom: 1px solid var(--matrix-green);
+    letter-spacing: 1px;
+}
+
+.clearance-body {
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Comms Footer */
+.comms-terminal {
+    margin-top: 30px;
+    border: 1px solid var(--matrix-green);
+    box-shadow: var(--glow);
+}
+
+.comms-terminal .terminal-header {
+    border-bottom: 1px solid var(--matrix-green);
+}
+
+.comms-body {
+    padding: 16px 18px;
+}
+
+.command-line {
+    font-size: 13px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.prompt {
+    color: #00cc33;
+}
+
+.terminal-link {
+    color: var(--matrix-green);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--matrix-green);
+    transition: all 0.2s;
+}
+
+.terminal-link:hover {
+    color: #fff;
+    text-shadow: var(--glow);
+    border-bottom-color: #fff;
+}
+
+.command-line .comment {
+    font-size: 11px;
+    color: #00aa22;
+    margin-left: 6px;
+}
+
+.status-line {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed #00cc33;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-title h1 {
+        font-size: 32px;
+    }
+    
+    .nav-tabs {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        width: 100%;
+        text-align: left;
+    }
+    
+    .skill-row {
+        flex-wrap: wrap;
+    }
+    
+    .skill-name {
+        width: 100%;
+    }
+    
+    .progress-container {
+        width: 100%;
+        order: 3;
+    }
+    
+    .skill-value {
+        width: auto;
+    }
+}
+
+/* Scanline Effect */
+.terminal-body::after,
+.terminal-window::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(0, 255, 65, 0.03) 51%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 1;
+    animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100px; }
+}
+
+/* Glitch effect for title on hover */
+.main-title h1:hover {
+    animation: glitch 0.3s linear;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
