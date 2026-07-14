@@ -1,101 +1,28 @@
-/* 
- * CYBERPUNK MATRIX TERMINAL - Dual Theme System
- * 
- * THEME: matrix (default) - Pure The Matrix: phosphor green, classic terminal, digital rain
- * THEME: cyberpunk - Cyberpunk 2077 tones: neon pink/cyan/magenta + matrix green base
- * 
- * New layout in cyberpunk: more fragmented HUD-style, 2-col skills + experience side panels on desktop,
- * holographic overlays, intense layered glows, additional chrome accents.
- */
+/* ============================================
+   MATRIX TERMINAL PORTFOLIO - THE MATRIX AESTHETIC
+   Glowing green monospaced text, dark cyberpunk vibe,
+   retro-futuristic terminal windows, digital rain
+   ============================================ */
 
 :root {
-    /* === THE MATRIX (default) === */
     --matrix-green: #00ff41;
-    --matrix-dark-green: #00cc33;
-    --matrix-black: #0a0a0a;
-    --matrix-dark: #111111;
-    --matrix-gray: #1a1a1a;
-    --terminal-bg: #0d0d0d;
-
-    /* Cyberpunk Neons (disabled in matrix theme) */
-    --neon-pink: #00ff41;
-    --neon-cyan: #00ff41;
-    --neon-purple: #00ff41;
-    --neon-red: #00ff41;
-    --neon-yellow: #00ff41;
-
-    /* Glows */
-    --glow-green: 0 0 5px var(--matrix-green), 0 0 10px var(--matrix-green), 0 0 20px var(--matrix-green);
-    --glow-pink: 0 0 5px var(--matrix-green);
-    --glow-cyan: 0 0 8px var(--matrix-green);
-    --glow-multi: 0 0 4px var(--matrix-green), 0 0 8px var(--matrix-green);
-
-    /* Typography */
-    --font-size-sm: 10px;
-    --font-size-base: 12px;
-    --font-size-md: 13px;
-    --font-size-lg: 15px;
-    --line-height-readable: 1.68;
+    --matrix-green-dark: #00cc33;
+    --matrix-green-dim: #00aa22;
+    --bg-black: #0a0a0a;
+    --bg-dark: #111111;
+    --bg-terminal: #0d0d0d;
+    --text-green: #00ff41;
+    --text-dim: #00cc33;
+    --text-faint: #008822;
+    --accent-pink: #ff00aa;
+    --scanline: rgba(0, 255, 65, 0.03);
+    --glow: 0 0 5px #00ff41, 0 0 10px #00ff41;
+    --glow-strong: 0 0 8px #00ff41, 0 0 16px #00ff41, 0 0 24px #00ff41;
+    --font-mono: 'Share Tech Mono', 'VT323', 'Courier New', monospace;
+    --font-terminal: 'VT323', monospace;
+    --border-green: #00ff41;
+    --line-height-readable: 1.65;
     --letter-spacing-mono: 0.5px;
-    --grid-opacity: 0.04;
-
-    /* Chrome */
-    --chrome-border: 1px solid var(--matrix-green);
-    --chrome-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
-
-    /* Layout vars */
-    --container-max: 980px;
-    --section-gap: 18px;
-}
-
-/* === CYBERPUNK THEME OVERRIDES (new colors + new layout) === */
-.theme-cyberpunk {
-    --matrix-green: #00ff41;
-    --matrix-dark-green: #00cc33;
-    --matrix-black: #0a0a0a;
-    --matrix-dark: #111111;
-    --matrix-gray: #1a1a1a;
-    --terminal-bg: #0d0d0d;
-
-    --neon-pink: #ff00aa;
-    --neon-cyan: #00ffff;
-    --neon-purple: #9900ff;
-    --neon-red: #ff3366;
-    --neon-yellow: #ffcc00;
-
-    --glow-green: 0 0 5px var(--matrix-green), 0 0 10px var(--matrix-green), 0 0 20px var(--matrix-green);
-    --glow-pink: 0 0 5px var(--neon-pink), 0 0 15px var(--neon-pink);
-    --glow-cyan: 0 0 8px var(--neon-cyan), 0 0 18px var(--neon-cyan);
-    --glow-multi: 0 0 4px var(--matrix-green), 0 0 8px var(--neon-pink), 0 0 12px var(--neon-cyan);
-
-    --chrome-border: 1px solid var(--matrix-green);
-    --chrome-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
-
-    /* New cyberpunk layout */
-    --container-max: 1180px;
-    --section-gap: 24px;
-}
-
-/* High-contrast mode (works for both) */
-.high-contrast {
-    --matrix-green: #39ff14;
-    --matrix-dark-green: #00ff66;
-    --neon-pink: #ff66cc;
-    --neon-cyan: #66ffff;
-    --line-height-readable: 1.82;
-    --letter-spacing-mono: 0.65px;
-    --grid-opacity: 0.06;
-}
-
-.high-contrast .window-body,
-.high-contrast p,
-.high-contrast li,
-.high-contrast .clearance-body,
-.high-contrast .initiative p,
-.high-contrast .log-entry li,
-.high-contrast .mission-objective p,
-.high-contrast .cyber-text {
-    text-shadow: 0 0 6px var(--matrix-green), 0 0 14px var(--matrix-green), 0 0 2px var(--neon-pink);
 }
 
 /* Base Reset & Body */
@@ -106,28 +33,17 @@
 }
 
 body {
-    font-family: 'Courier New', 'Consolas', 'Lucida Console', monospace;
-    background-color: var(--matrix-black);
-    color: var(--matrix-green);
-    overflow-x: hidden;
+    background-color: var(--bg-black);
+    color: var(--text-green);
+    font-family: var(--font-mono);
+    font-size: 15px;
     line-height: 1.5;
-    /* Matrix vignette + grid */
-    background-image: 
-        radial-gradient(circle at center, rgba(0,0,0,0) 40%, rgba(10,10,10,0.85) 85%),
-        linear-gradient(rgba(0, 255, 65, 0.015) 1px, transparent 1px);
-    background-size: 100% 100%, 22px 22px;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
 }
 
-/* Cyberpunk body variant */
-.theme-cyberpunk body {
-    background-image: 
-        radial-gradient(circle at center, rgba(0,0,0,0) 40%, rgba(10,10,10,0.92) 85%),
-        linear-gradient(rgba(255, 0, 170, 0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 255, 0.015) 1px, transparent 1px);
-    background-size: 100% 100%, 18px 18px, 18px 18px;
-}
-
-/* Enhanced Matrix Digital Rain + Cyberpunk Overlay */
+/* Matrix Digital Rain Background */
 #matrix-bg {
     position: fixed;
     top: 0;
@@ -135,449 +51,347 @@ body {
     width: 100%;
     height: 100%;
     z-index: -1;
-    opacity: 0.18;
     pointer-events: none;
-    mix-blend-mode: screen;
+    opacity: 0.65;
 }
 
 #matrix-canvas {
     display: block;
+    width: 100%;
+    height: 100%;
 }
 
-/* Cyberpunk HUD Top Bar (always present) */
-.cyber-hud {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 28px;
-    background: linear-gradient(to right, #0a0a0a, #111, #0a0a0a);
-    border-bottom: 1px solid var(--matrix-green);
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    box-shadow: 0 2px 10px rgba(0, 255, 65, 0.2);
-}
-
-.hud-left, .hud-right {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-.hud-item {
-    color: #00cc33;
-    text-shadow: 0 0 4px var(--matrix-green);
-}
-
-.hud-item.accent {
-    color: var(--neon-pink);
-    text-shadow: var(--glow-pink);
-}
-
-.hud-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-}
-
-.hud-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--matrix-green);
-    border-radius: 50%;
-    box-shadow: 0 0 8px var(--matrix-green);
-    animation: hud-pulse 1.8s infinite;
-}
-
-@keyframes hud-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-}
-
-/* NEW: HUD Style Toggle Button */
-.hud-btn {
-    background: #111;
-    border: 1px solid var(--matrix-green);
-    color: var(--matrix-green);
-    font-family: inherit;
-    font-size: 9px;
-    padding: 2px 10px;
-    cursor: pointer;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    transition: all 0.15s ease;
-    box-shadow: 0 0 4px rgba(0,255,65,0.3);
-}
-
-.hud-btn:hover {
-    background: rgba(0, 255, 65, 0.1);
-    color: #ccffcc;
-    box-shadow: 0 0 8px var(--matrix-green);
-}
-
-.theme-cyberpunk .hud-btn {
-    border-color: var(--neon-pink);
-    color: var(--neon-pink);
-    box-shadow: 0 0 4px rgba(255,0,170,0.3);
-}
-
-.theme-cyberpunk .hud-btn:hover {
-    background: rgba(255, 0, 170, 0.1);
-    color: #ffccff;
-    box-shadow: 0 0 8px var(--neon-pink);
-}
-
-/* Main Container - Theme aware layout */
+/* Container */
 .container {
-    max-width: var(--container-max);
-    margin: 48px auto 20px;
-    padding: 0 20px;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px;
     position: relative;
     z-index: 1;
 }
 
-/* Retro + Cyberpunk Terminal Chrome */
-.terminal-header {
-    background: linear-gradient(#1f1f1f, #0a0a0a);
-    border: var(--chrome-border);
-    border-bottom: none;
-    padding: 6px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: var(--chrome-shadow);
+/* Hero Console */
+.hero-console {
+    background: var(--bg-terminal);
+    border: 2px solid var(--border-green);
+    border-radius: 4px;
+    margin-bottom: 24px;
+    box-shadow: var(--glow-strong);
+    overflow: hidden;
     position: relative;
 }
 
-.terminal-header::after {
+.hero-console::before {
     content: '';
     position: absolute;
-    bottom: -1px;
+    top: 0;
     left: 0;
     right: 0;
-    height: 1px;
-    background: linear-gradient(to right, transparent, var(--neon-cyan), transparent);
+    bottom: 0;
+    background: repeating-linear-gradient(
+        transparent,
+        transparent 2px,
+        var(--scanline) 2px,
+        var(--scanline) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
 }
 
-.terminal-controls {
+.terminal-chrome {
+    background: #1a1a1a;
+    padding: 8px 16px;
     display: flex;
-    gap: 5px;
-}
-
-.control {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    border: 1px solid #222;
-    box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);
-}
-
-.control.red { background: var(--neon-red); }
-.control.yellow { background: var(--neon-yellow); }
-.control.green { background: var(--matrix-green); }
-
-.terminal-title {
-    font-size: 11px;
-    color: #777;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-.terminal-body {
-    background: var(--terminal-bg);
-    border: var(--chrome-border);
-    border-top: none;
-    padding: 22px 24px;
-    box-shadow: var(--glow-green);
-    margin-bottom: 18px;
+    align-items: center;
+    border-bottom: 1px solid var(--border-green);
     position: relative;
-    overflow: hidden;
 }
 
-/* Hero Terminal */
-.hero-terminal {
-    margin-bottom: 28px;
-    border: 2px solid var(--matrix-green);
-    box-shadow: var(--glow-multi);
+.chrome-dots {
+    display: flex;
+    gap: 6px;
+    margin-right: 16px;
 }
 
-.typewriter {
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid #333;
+}
+
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+
+.chrome-title {
+    font-family: var(--font-terminal);
     font-size: 14px;
-    color: var(--matrix-green);
-    min-height: 24px;
-    margin-bottom: 6px;
-    text-shadow: 0 0 4px var(--matrix-green);
-    font-family: monospace;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    flex: 1;
+    text-align: center;
 }
 
-.connection-status {
-    font-size: 12px;
-    color: var(--neon-cyan);
+.hero-content {
+    padding: 32px 28px;
+    position: relative;
+    z-index: 2;
+}
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     margin-bottom: 16px;
-    text-shadow: var(--glow-cyan);
+    font-size: 13px;
+    flex-wrap: wrap;
 }
 
-.blink {
-    animation: blink 0.9s step-end infinite;
+.status-label {
+    color: var(--text-faint);
+    font-family: var(--font-terminal);
+}
+
+.status-value {
+    color: var(--matrix-green);
+    font-weight: bold;
+    padding: 2px 8px;
+    border: 1px solid var(--border-green);
+    background: rgba(0, 255, 65, 0.05);
+}
+
+.status-value.online {
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+.hero-title {
+    font-family: var(--font-terminal);
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 4px;
+    letter-spacing: 4px;
+    text-shadow: var(--glow);
+}
+
+.hero-title .glitch {
+    position: relative;
+    display: inline-block;
+}
+
+.hero-title .glitch::before,
+.hero-title .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-title .glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--accent-pink);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+
+.hero-title .glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--matrix-green);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 1.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(31px, 9999px, 94px, 0); }
+    20% { clip: rect(65px, 9999px, 119px, 0); }
+    40% { clip: rect(33px, 9999px, 85px, 0); }
+    60% { clip: rect(85px, 9999px, 140px, 0); }
+    80% { clip: rect(15px, 9999px, 60px, 0); }
+    100% { clip: rect(50px, 9999px, 105px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(65px, 9999px, 119px, 0); }
+    20% { clip: rect(31px, 9999px, 94px, 0); }
+    40% { clip: rect(85px, 9999px, 140px, 0); }
+    60% { clip: rect(15px, 9999px, 60px, 0); }
+    80% { clip: rect(50px, 9999px, 105px, 0); }
+    100% { clip: rect(33px, 9999px, 85px, 0); }
+}
+
+.hero-subtitle {
+    font-size: 15px;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    font-family: var(--font-terminal);
+}
+
+.typewriter-container {
+    font-family: var(--font-terminal);
+    font-size: 18px;
+    margin-bottom: 24px;
+    min-height: 28px;
+    color: var(--matrix-green);
+}
+
+.cursor {
+    animation: blink 1s step-end infinite;
+    color: var(--matrix-green);
 }
 
 @keyframes blink {
     50% { opacity: 0; }
 }
 
-.main-title {
-    margin: 12px 0 8px;
-    border-left: 5px solid var(--neon-pink);
-    padding-left: 18px;
-    position: relative;
-}
-
-.main-title::before {
-    content: ">>";
-    position: absolute;
-    left: -2px;
-    top: -4px;
-    color: var(--neon-pink);
-    font-size: 18px;
-    text-shadow: var(--glow-pink);
-}
-
-.main-title h1 {
-    font-size: 46px;
-    font-weight: 800;
-    letter-spacing: 5.5px;
-    text-shadow: var(--glow-green);
-    margin-bottom: 2px;
-    text-transform: uppercase;
-    transition: text-shadow 0.2s;
-}
-
-.main-title h1:hover {
-    text-shadow: var(--glow-multi);
-    animation: cyber-glitch 280ms linear;
-}
-
-.subtitle {
-    font-size: 14px;
-    color: var(--neon-cyan);
-    letter-spacing: 3px;
-    text-shadow: var(--glow-cyan);
-}
-
-.status-indicator {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 11px;
-    background: rgba(0, 255, 65, 0.06);
-    padding: 5px 14px;
-    border: 1px solid var(--matrix-green);
-    margin: 14px 0;
-    box-shadow: 0 0 10px rgba(0, 255, 65, 0.25);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    background: var(--matrix-green);
-    border-radius: 50%;
-    box-shadow: 0 0 8px var(--matrix-green);
-    animation: pulse 1.6s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.35; transform: scale(0.7); }
-}
-
 .mission-objective {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px dashed var(--neon-pink);
+    border-left: 3px solid var(--border-green);
+    padding-left: 16px;
+    font-size: 14px;
+    max-width: 620px;
+    color: var(--text-dim);
 }
 
-.mission-objective .label {
-    font-size: 10px;
-    color: var(--neon-pink);
-    display: block;
-    margin-bottom: 5px;
-    letter-spacing: 2px;
-    text-shadow: var(--glow-pink);
-}
-
-.mission-objective p {
-    font-size: 13px;
-    line-height: 1.6;
-    max-width: 720px;
-    color: #aaffaa;
-}
-
-/* Navigation - Cyberdeck Tabs */
+/* Terminal Navigation Tabs */
 .terminal-nav {
-    margin-bottom: 14px;
-}
-
-.nav-label {
-    font-size: 10px;
-    color: var(--neon-cyan);
-    margin-bottom: 6px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-.nav-tabs {
     display: flex;
     flex-wrap: wrap;
-    gap: 3px;
-    border-bottom: 2px solid var(--matrix-green);
-    padding-bottom: 3px;
+    gap: 4px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-green);
+    padding-bottom: 8px;
 }
 
 .tab-btn {
-    background: #111;
-    border: 1px solid var(--matrix-green);
-    color: var(--matrix-green);
-    font-family: inherit;
-    font-size: 11px;
-    padding: 7px 16px;
+    background: transparent;
+    border: 1px solid var(--border-green);
+    color: var(--text-green);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 8px 16px;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: all 0.2s ease;
     letter-spacing: 1px;
-    text-transform: uppercase;
-    position: relative;
-    overflow: hidden;
-}
-
-.tab-btn::before {
-    content: '';
-    position: absolute;
-    top: 0; left: -100%;
-    width: 40%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
-    transition: 0.4s;
-}
-
-.tab-btn:hover::before {
-    left: 250%;
 }
 
 .tab-btn:hover {
-    background: rgba(0, 255, 65, 0.08);
-    box-shadow: 0 0 8px var(--matrix-green);
-    color: #ccffcc;
+    background: rgba(0, 255, 65, 0.1);
+    box-shadow: var(--glow);
 }
 
 .tab-btn.active {
     background: var(--matrix-green);
-    color: var(--matrix-black);
-    font-weight: 700;
-    box-shadow: var(--glow-green);
-    border-color: var(--neon-cyan);
+    color: var(--bg-black);
+    font-weight: bold;
+    box-shadow: var(--glow-strong);
 }
 
 /* Terminal Windows */
 .terminal-window {
     display: none;
-    background: var(--terminal-bg);
-    border: 1px solid var(--matrix-green);
-    margin-bottom: var(--section-gap);
-    box-shadow: var(--glow-green);
+    background: var(--bg-terminal);
+    border: 2px solid var(--border-green);
+    border-radius: 3px;
+    margin-bottom: 20px;
+    box-shadow: var(--glow);
+    overflow: hidden;
     position: relative;
 }
 
 .terminal-window.active {
     display: block;
-    animation: window-fade-in 220ms ease;
+    animation: windowFadeIn 0.3s ease forwards;
 }
 
-@keyframes window-fade-in {
-    from { opacity: 0; transform: translateY(6px); }
+@keyframes windowFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-.window-header {
-    background: linear-gradient(#161616, #0f0f0f);
-    padding: 7px 15px;
-    border-bottom: 1px solid var(--matrix-green);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: relative;
-}
-
-.window-header::after {
-    content: '◉';
-    position: absolute;
-    right: 12px;
-    color: var(--neon-cyan);
-    font-size: 9px;
-    opacity: 0.6;
-}
-
-.window-title {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-shadow: 0 0 3px var(--matrix-green);
-}
-
-.window-status {
-    font-size: 9px;
-    background: rgba(0, 255, 65, 0.1);
-    padding: 1px 9px;
-    border: 1px solid var(--matrix-green);
-    color: var(--neon-cyan);
-    letter-spacing: 0.5px;
-}
-
-.window-body {
-    padding: 20px;
-    position: relative;
-}
-
-/* Subtle cyber-grid overlay */
-.window-body::before {
-    content: "";
+.terminal-window::before {
+    content: '';
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background-image: 
-        linear-gradient(rgba(0, 255, 65, var(--grid-opacity)) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 65, var(--grid-opacity)) 1px, transparent 1px);
-    background-size: 15px 15px;
+    background: repeating-linear-gradient(
+        transparent,
+        transparent 3px,
+        var(--scanline) 3px,
+        var(--scanline) 5px
+    );
     pointer-events: none;
-    z-index: 0;
-}
-
-/* Readable + Cyberpunk Text Layer */
-.readable-text {
-    line-height: var(--line-height-readable);
-    letter-spacing: var(--letter-spacing-mono);
-    position: relative;
     z-index: 1;
 }
 
-p, li, .readable-text p, .readable-text li, .clearance-body, .initiative p, .log-entry li, .mission-objective p {
+.window-header {
+    background: #1a1a1a;
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-green);
+    position: relative;
+    z-index: 2;
+}
+
+.window-title {
+    font-family: var(--font-terminal);
+    font-size: 15px;
+    color: var(--text-dim);
+    letter-spacing: 1.5px;
+}
+
+.window-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.ctrl {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--border-green);
+    background: transparent;
+}
+
+.window-body {
+    padding: 22px 24px;
+    position: relative;
+    z-index: 2;
+    font-size: 14.5px;
     line-height: var(--line-height-readable);
     letter-spacing: var(--letter-spacing-mono);
 }
 
-/* Initiatives */
+/* Readable Text Enhancements */
+.readable-text p,
+.readable-text li {
+    line-height: var(--line-height-readable);
+    margin-bottom: 10px;
+}
+
+.readable-text ul {
+    padding-left: 20px;
+    margin: 12px 0;
+}
+
+.readable-text li {
+    margin-bottom: 6px;
+}
+
+/* Initiative Styles */
 .initiative {
-    margin-bottom: 20px;
-    padding-bottom: 16px;
-    border-bottom: 1px dashed var(--neon-pink);
-    position: relative;
+    margin-bottom: 26px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--text-faint);
 }
 
 .initiative:last-child {
@@ -586,489 +400,331 @@ p, li, .readable-text p, .readable-text li, .clearance-body, .initiative p, .log
     padding-bottom: 0;
 }
 
-.initiative h3 {
-    font-size: 14px;
-    margin-bottom: 5px;
+.section-sub {
+    font-family: var(--font-terminal);
+    font-size: 17px;
     color: var(--matrix-green);
-    text-shadow: 0 0 4px var(--matrix-green);
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-shadow: var(--glow);
 }
 
-.initiative h3::before {
-    content: "▸ ";
-    color: var(--neon-pink);
-}
-
-.initiative p {
-    font-size: 12px;
-    line-height: 1.58;
-    margin-bottom: 5px;
-    color: #bbffbb;
-}
-
-.initiative .meta {
-    font-size: 9px;
-    color: var(--neon-cyan);
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-}
-
-.initiative .meta a {
-    color: var(--neon-pink);
+.matrix-link {
+    display: inline-block;
+    color: var(--matrix-green);
     text-decoration: none;
-    border-bottom: 1px dotted var(--neon-pink);
+    border-bottom: 1px dotted var(--matrix-green);
+    margin-top: 6px;
+    transition: all 0.2s;
 }
 
-.initiative .meta a:hover {
+.matrix-link:hover {
     color: #fff;
-    text-shadow: var(--glow-pink);
+    border-bottom-color: #fff;
+    text-shadow: var(--glow);
 }
 
 /* Experience Logs */
 .log-entry {
-    margin-bottom: 22px;
-    padding-left: 14px;
-    border-left: 3px solid var(--neon-cyan);
-    position: relative;
-}
-
-.log-entry::before {
-    content: '';
-    position: absolute;
-    left: -2px;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: linear-gradient(var(--neon-cyan), transparent);
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px dashed var(--text-faint);
 }
 
 .log-entry:last-child {
+    border-bottom: none;
     margin-bottom: 0;
+    padding-bottom: 0;
 }
 
-.timestamp {
-    font-size: 10px;
-    color: var(--neon-pink);
-    margin-bottom: 2px;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-}
-
-.role {
+.log-timestamp {
+    font-family: var(--font-terminal);
     font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 6px;
+    color: var(--text-faint);
+    margin-bottom: 2px;
+}
+
+.log-role {
+    font-size: 15px;
     color: var(--matrix-green);
-    text-shadow: 0 0 3px var(--matrix-green);
+    font-weight: 600;
+    margin-bottom: 2px;
 }
 
-.log-entry ul {
-    list-style: none;
-    padding-left: 0;
+.log-company {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
 }
 
-.log-entry li {
-    font-size: 12px;
-    margin-bottom: 3px;
-    position: relative;
-    padding-left: 16px;
-    color: #aaccbb;
-}
-
-.log-entry li:before {
-    content: "⌁";
-    position: absolute;
-    left: 0;
-    color: var(--neon-cyan);
-    text-shadow: var(--glow-cyan);
-}
-
-/* Skill Matrices - Classic in Matrix, Cyberware in Cyberpunk */
-.skill-matrix {
+/* Skills */
+.skills-grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 13px;
-}
-
-@media (min-width: 720px) {
-    .skill-matrix {
-        grid-template-columns: 1fr 1fr;
-        gap: 16px 28px;
-    }
-}
-
-/* NEW CYBERPUNK LAYOUT: Skills become more card-like + experience can be side-by-side */
-.theme-cyberpunk .data-sections {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 22px;
-}
-
-@media (min-width: 960px) {
-    .theme-cyberpunk .data-sections {
-        grid-template-columns: 1fr 1fr;
-    }
-    
-    .theme-cyberpunk #initiatives,
-    .theme-cyberpunk #experience {
-        grid-column: 1 / -1;
-    }
-    
-    .theme-cyberpunk #skills,
-    .theme-cyberpunk #certs {
-        /* side by side in cyberpunk */
-    }
-}
-
-.theme-cyberpunk .skill-matrix {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 18px;
 }
 
-.skill-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.skill-item {
+    margin-bottom: 4px;
 }
 
-.skill-name {
-    width: 138px;
-    font-size: 11px;
-    letter-spacing: 1.2px;
-    flex-shrink: 0;
-    color: var(--neon-cyan);
-    text-shadow: 0 0 3px var(--neon-cyan);
-    text-transform: uppercase;
+.skill-label {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--text-dim);
 }
 
 .progress-container {
-    flex: 1;
-    height: 13px;
-    background: #161616;
-    border: 1px solid var(--matrix-green);
     position: relative;
+    height: 18px;
+    background: #1a1a1a;
+    border: 1px solid var(--border-green);
     overflow: hidden;
-    box-shadow: inset 0 0 6px rgba(0,0,0,0.6);
 }
 
 .progress-bar {
     height: 100%;
-    background: linear-gradient(90deg, var(--matrix-green), var(--neon-cyan), var(--matrix-green));
-    box-shadow: 0 0 10px var(--matrix-green), 0 0 18px var(--neon-cyan);
-    transition: width 1.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    background: linear-gradient(90deg, var(--matrix-green-dark), var(--matrix-green));
+    width: 0;
+    transition: width 1.4s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: var(--glow);
     position: relative;
 }
 
 .progress-bar::after {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: linear-gradient(transparent, rgba(255,255,255,0.25), transparent);
-    animation: cyber-scan 1.8s linear infinite;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.25),
+        transparent
+    );
+    animation: scan 2.5s linear infinite;
 }
 
-@keyframes cyber-scan {
+@keyframes scan {
     0% { transform: translateX(-100%); }
     100% { transform: translateX(300%); }
 }
 
-.skill-value {
-    font-size: 10px;
-    width: 92px;
-    text-align: right;
-    color: #00cc33;
-    font-family: monospace;
-    letter-spacing: 0.5px;
-}
-
-/* Certifications - Access Nodes */
-.clearance {
-    margin-bottom: 16px;
-    border: 1px solid var(--matrix-green);
-    background: rgba(0, 255, 65, 0.025);
-    position: relative;
-}
-
-.clearance::before {
-    content: "ACCESS";
+.progress-value {
     position: absolute;
-    top: -7px;
-    right: 12px;
-    background: var(--terminal-bg);
-    font-size: 8px;
-    padding: 0 5px;
-    color: var(--neon-pink);
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    font-family: var(--font-terminal);
+    color: var(--bg-black);
+    font-weight: bold;
+    text-shadow: 0 0 2px rgba(255,255,255,0.6);
+}
+
+.skill-note {
+    font-size: 11px;
+    color: var(--text-faint);
+    margin-top: 16px;
+    font-style: italic;
+}
+
+/* Certifications */
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.cert-item {
+    background: rgba(0, 255, 65, 0.03);
+    border: 1px solid var(--border-green);
+    padding: 12px 14px;
+    transition: all 0.2s ease;
+}
+
+.cert-item:hover {
+    background: rgba(0, 255, 65, 0.08);
+    box-shadow: var(--glow);
+}
+
+.cert-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.clearance-badge {
+    font-family: var(--font-terminal);
+    font-size: 10px;
+    background: var(--matrix-green);
+    color: var(--bg-black);
+    padding: 1px 6px;
+    font-weight: bold;
     letter-spacing: 1px;
 }
 
-.clearance-header {
-    background: #151515;
-    padding: 5px 12px;
-    font-size: 10px;
-    font-weight: 700;
-    border-bottom: 1px solid var(--matrix-green);
-    letter-spacing: 1.5px;
-    color: var(--neon-cyan);
-}
-
-.clearance-body {
-    padding: 11px 13px;
-    font-size: 12px;
-    line-height: 1.55;
-}
-
-.clearance-body strong {
+.cert-name {
+    font-size: 13px;
     color: var(--matrix-green);
-    text-shadow: 0 0 2px var(--matrix-green);
+    font-weight: 600;
 }
 
-/* Comms Footer */
-.comms-terminal {
-    margin-top: 26px;
-    border: 2px solid var(--matrix-green);
-    box-shadow: var(--glow-multi);
-}
-
-.comms-terminal .terminal-header {
-    border-bottom: 1px solid var(--matrix-green);
-}
-
-.comms-body {
-    padding: 15px 18px;
-}
-
-.command-line {
+.cert-detail {
     font-size: 12px;
-    margin-bottom: 7px;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-wrap: wrap;
+    color: var(--text-dim);
+    line-height: 1.4;
+}
+
+/* Comms */
+.comms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.comm-item {
+    padding: 8px 0;
+}
+
+.comm-label {
+    font-family: var(--font-terminal);
+    font-size: 12px;
+    color: var(--text-faint);
+    margin-bottom: 2px;
+}
+
+.terminal-prompt {
+    background: #1a1a1a;
+    padding: 12px 16px;
+    border: 1px solid var(--border-green);
+    font-family: var(--font-terminal);
+    font-size: 14px;
+    margin-top: 12px;
 }
 
 .prompt {
-    color: var(--neon-pink);
-    text-shadow: var(--glow-pink);
+    color: var(--text-dim);
 }
 
-.terminal-link {
+.prompt-text {
     color: var(--matrix-green);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--neon-cyan);
-    transition: all 0.15s;
-    text-shadow: 0 0 2px var(--matrix-green);
 }
 
-.terminal-link:hover {
-    color: #fff;
-    text-shadow: var(--glow-pink);
-    border-bottom-color: var(--neon-pink);
+/* Footer */
+.matrix-footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-green);
+    font-size: 12px;
+    color: var(--text-faint);
 }
 
-.command-line .comment {
-    font-size: 10px;
-    color: #008833;
-    margin-left: 4px;
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-.status-line {
-    margin-top: 12px;
-    padding-top: 9px;
-    border-top: 1px dashed var(--neon-pink);
-    font-size: 10px;
+.footer-status {
     display: flex;
     align-items: center;
-    gap: 5px;
-    color: var(--neon-cyan);
+    gap: 6px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--matrix-green);
+    border-radius: 50%;
+    box-shadow: var(--glow);
+    animation: pulse 1.8s infinite;
+}
+
+.footer-copyright {
+    font-family: var(--font-terminal);
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-    .container {
-        margin-top: 38px;
-    }
-    .main-title h1 {
-        font-size: 34px;
-        letter-spacing: 3px;
+    .hero-title {
+        font-size: 38px;
     }
     
-    .nav-tabs {
+    .container {
+        padding: 12px;
+    }
+    
+    .terminal-nav {
         flex-direction: column;
     }
     
     .tab-btn {
-        width: 100%;
         text-align: left;
-        padding: 8px 12px;
     }
     
-    .skill-matrix {
-        grid-template-columns: 1fr;
-    }
-    
-    .skill-name {
-        width: 100%;
-    }
-    
-    .progress-container {
-        order: 3;
-        width: 100%;
-    }
-    
-    .skill-value {
-        width: auto;
-    }
-    
-    .cyber-hud {
-        font-size: 9px;
-        padding: 0 10px;
-    }
-    
-    .theme-cyberpunk .data-sections {
+    .skills-grid,
+    .cert-grid,
+    .comms-grid {
         grid-template-columns: 1fr;
     }
 }
 
-/* === EFFECTS (shared + theme specific) === */
+/* High Contrast / Accessibility Mode */
+.high-contrast {
+    --matrix-green: #33ff66;
+    --text-green: #33ff66;
+    --border-green: #33ff66;
+    --glow: 0 0 6px #33ff66, 0 0 14px #33ff66;
+    --glow-strong: 0 0 10px #33ff66, 0 0 20px #33ff66, 0 0 30px #33ff66;
+}
 
-/* Intense CRT Scanlines */
-.terminal-body::after,
-.terminal-window::after,
-.comms-terminal::after {
-    content: "";
-    position: absolute;
+.high-contrast .progress-bar {
+    background: linear-gradient(90deg, #33ff66, #66ff99);
+}
+
+/* Subtle CRT flicker on body */
+body::after {
+    content: '';
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(
-        to bottom,
-        transparent 48%,
-        rgba(0, 255, 65, 0.035) 50%,
-        transparent 52%
-    );
-    background-size: 100% 3.5px;
+    background: rgba(0, 255, 65, 0.015);
     pointer-events: none;
-    z-index: 2;
-    animation: crt-scan 3.2s linear infinite;
+    z-index: 9999;
+    animation: crt-flicker 4s infinite linear;
     mix-blend-mode: screen;
 }
 
-.theme-cyberpunk .terminal-body::after,
-.theme-cyberpunk .terminal-window::after,
-.theme-cyberpunk .comms-terminal::after {
-    background: linear-gradient(
-        to bottom,
-        transparent 48%,
-        rgba(255, 0, 170, 0.04) 50%,
-        rgba(0, 255, 255, 0.025) 52%,
-        transparent 54%
-    );
+@keyframes crt-flicker {
+    0%, 100% { opacity: 0.015; }
+    50% { opacity: 0.035; }
 }
 
-@keyframes crt-scan {
-    0% { background-position: 0 0; }
-    100% { background-position: 0 140px; }
-}
-
-/* Glitch + Cyberpunk Distortion */
-.main-title h1:hover,
-.cyber-text:hover {
-    animation: cyber-glitch 0.25s linear;
-}
-
-@keyframes cyber-glitch {
-    0% { transform: translate(0); }
-    15% { transform: translate(-1.5px, 1.5px); }
-    30% { transform: translate(1.5px, -1px); }
-    45% { transform: translate(-1px, 1px); }
-    60% { transform: translate(1px, -1.5px); }
-    75% { transform: translate(-1px, 1px); }
-    100% { transform: translate(0); }
-}
-
-/* Random Cyberpunk Flicker on windows */
-.terminal-window {
-    animation: subtle-flicker 4s infinite;
-}
-
-@keyframes subtle-flicker {
-    0%, 100% { opacity: 1; }
-    92% { opacity: 1; }
-    94% { opacity: 0.96; }
-    96% { opacity: 1; }
-}
-
-/* Holographic / Neon Border Accents */
-.terminal-window.active,
-.hero-terminal {
-    box-shadow: var(--glow-green), 0 0 25px rgba(153, 0, 255, 0.15);
-}
-
-.theme-cyberpunk .terminal-window.active,
-.theme-cyberpunk .hero-terminal {
-    box-shadow: var(--glow-multi), 0 0 35px rgba(153, 0, 255, 0.25);
-}
-
-/* Additional cyberpunk data corruption / noise */
-.window-body {
-    background-image: 
-        linear-gradient(rgba(255,0,170,0.015) 50%, transparent 50%);
-    background-size: 100% 3px;
-}
-
-.theme-matrix .window-body {
-    background-image: none;
-}
-
-/* Status dots enhanced */
-.status-dot {
-    box-shadow: 0 0 6px var(--matrix-green), 0 0 12px var(--neon-cyan);
-}
-
-/* Link accents */
-a {
-    transition: color 0.1s, text-shadow 0.1s;
-}
-
-/* Final polish */
-.readable-text, .window-body > * {
-    position: relative;
-    z-index: 1;
-}
-
-/* Matrix-only subtle differences */
-.theme-matrix .main-title {
-    border-left-color: var(--matrix-green);
-}
-
-.theme-matrix .main-title::before {
+/* Matrix Text Utility */
+.matrix-text {
     color: var(--matrix-green);
 }
 
-.theme-matrix .mission-objective {
-    border-top-color: var(--matrix-green);
+/* Easter Egg Styles */
+.matrix-glitch {
+    animation: matrix-glitch 0.4s linear;
 }
 
-.theme-matrix .initiative {
-    border-bottom-color: var(--matrix-green);
-}
-
-.theme-matrix .log-entry {
-    border-left-color: var(--matrix-green);
-}
-
-.theme-matrix .progress-bar {
-    background: linear-gradient(90deg, var(--matrix-green), var(--matrix-dark-green), var(--matrix-green));
-    box-shadow: 0 0 10px var(--matrix-green);
-}
-
-.theme-matrix .progress-bar::after {
-    animation: none;
-    background: linear-gradient(transparent, rgba(255,255,255,0.15), transparent);
-}
-/* Matrix rain background appears ONLY for The Matrix theme/stylesheet.
-   Hidden in cyberpunk to keep distinct aesthetic (no falling chars in cyber mode). */
-.theme-cyberpunk #matrix-bg {
-    display: none;
+@keyframes matrix-glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-3px, 2px); }
+    40% { transform: translate(3px, -2px); }
+    60% { transform: translate(-2px, 1px); }
+    80% { transform: translate(2px, -1px); }
+    100% { transform: translate(0); }
 }

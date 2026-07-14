@@ -1,603 +1,560 @@
 /**
- * CYBERPUNK MATRIX TERMINAL - Interactive JS
- * Dual Theme System:
- * - theme-matrix: Classic The Matrix (green phosphor, pure terminal)
- * - theme-cyberpunk: Cyberpunk 2077 tones + Matrix base (neon pink/cyan, HUD, fragmented layout)
- * 
+ * MATRIX TERMINAL PORTFOLIO - JS
  * Features:
- * - HUD button to switch styles (The Matrix <-> Cyberpunk)
- * - Theme-aware canvas rain colors
- * - Typewriter with glitchy init
- * - Tab navigation
- * - Animated progress bars
- * - Click-to-scan + holographic interactions
- * - Enhanced readability toggle (/)
- * - Multiple easter eggs
+ * - Digital rain canvas (Matrix style katakana)
+ * - Typewriter effect on hero
+ * - Tab navigation between terminal windows
+ * - Animated skill progress bars
+ * - Keyboard shortcuts
+ * - Click interactions + subtle glitch effects
+ * - Konami code + matrix easter eggs
+ * - High contrast readability toggle
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-    initTypewriter();
-    initTabNavigation();
-    initMatrixRain();
-    initProgressBarAnimation();
-    initTerminalInteractions();
-    initReadabilityToggle();
-    initCyberpunkFlicker();
-    initStyleSwitcher();
-});
+(function() {
+    'use strict';
 
-/**
- * NEW: Style Switcher - HUD button to toggle between Matrix and Cyberpunk
- */
-function initStyleSwitcher() {
-    const toggleBtn = document.getElementById('style-toggle');
-    const body = document.body;
-    
-    if (!toggleBtn) return;
+    // ============================================
+    // CONFIG & STATE
+    // ============================================
+    const MATRIX_TERMINAL = {
+        version: '4.2.1',
+        theme: 'matrix',
+        rainActive: true
+    };
 
-    // Ensure initial label matches current theme
-    updateToggleLabel(toggleBtn, body);
+    let currentTab = 'initiatives';
+    let rainInterval = null;
+    let progressAnimated = false;
 
-    toggleBtn.addEventListener('click', () => {
-        const isCyberpunk = body.classList.contains('theme-cyberpunk');
-        
-        if (isCyberpunk) {
-            // Switch to Matrix
-            body.classList.remove('theme-cyberpunk');
-            body.classList.add('theme-matrix');
-        } else {
-            // Switch to Cyberpunk
-            body.classList.remove('theme-matrix');
-            body.classList.add('theme-cyberpunk');
-        }
-
-        updateToggleLabel(toggleBtn, body);
-
-        // Visual feedback: trigger a nice glitch + rain boost on switch
-        triggerMatrixGlitch(false);
-        
-        // Boost rain briefly to show theme change
+    // ============================================
+    // MATRIX DIGITAL RAIN (Canvas)
+    // ============================================
+    function initMatrixRain() {
         const canvas = document.getElementById('matrix-canvas');
-        if (canvas) {
-            canvas.style.transition = 'opacity 80ms';
-            canvas.style.opacity = '0.38';
-            setTimeout(() => {
-                if (canvas) canvas.style.opacity = '0.18';
-            }, 650);
-        }
+        if (!canvas) return;
 
-        // Re-apply some theme-specific styles if needed
-        console.log(`%c[CYBERDECK] Switched to ${body.classList.contains('theme-cyberpunk') ? 'CYBERPUNK' : 'MATRIX'} style`, 'color:#00ff41; font-size:9px');
-    });
-
-    // Keyboard support: press 's' or 'S' to switch style (when not typing)
-    document.addEventListener('keydown', (e) => {
-        if ((e.key.toLowerCase() === 's') && document.activeElement.tagName === 'BODY') {
-            e.preventDefault();
-            toggleBtn.click();
-        }
-    });
-
-    console.log('%c[CYBERDECK] Style switcher ready. Click HUD button or press "S" to toggle Matrix ↔ Cyberpunk.', 'color:#00ff41; font-size:9px');
-}
-
-function updateToggleLabel(btn, body) {
-    const label = btn.querySelector('.toggle-label') || btn;
-    const isCyber = body.classList.contains('theme-cyberpunk');
-    label.textContent = isCyber ? 'STYLE: CYBERPUNK' : 'STYLE: MATRIX';
-}
-
-/**
- * Typewriter effect for the Console Header - now with occasional glitch chars
- */
-function initTypewriter() {
-    const typewriterEl = document.getElementById('typewriter');
-    if (!typewriterEl) return;
-
-    const lines = [
-        "Initializing connection to J_LOPEZ_NODE...",
-        "Connection secure. PHOSPHOR LINK ESTABLISHED.",
-        "Loading profile matrix...",
-        "Decrypting CV payload... CYBERDECK ONLINE."
-    ];
-
-    let lineIndex = 0;
-    let charIndex = 0;
-    let currentText = '';
-
-    function type() {
-        if (lineIndex < lines.length) {
-            if (charIndex < lines[lineIndex].length) {
-                let char = lines[lineIndex].charAt(charIndex);
-                
-                // Occasional cyberpunk glitch char
-                if (Math.random() < 0.035) {
-                    const glitchChars = '░▒▓█▌▐◉◈◊';
-                    char = glitchChars[Math.floor(Math.random() * glitchChars.length)];
-                }
-                
-                currentText += char;
-                typewriterEl.innerHTML = currentText + '<span class="cursor">_</span>';
-                charIndex++;
-                setTimeout(type, 38);
-            } else {
-                currentText += '<br>';
-                typewriterEl.innerHTML = currentText;
-                charIndex = 0;
-                lineIndex++;
-                setTimeout(type, 320);
-            }
-        } else {
-            setTimeout(() => {
-                const cursor = typewriterEl.querySelector('.cursor');
-                if (cursor) cursor.remove();
-            }, 1100);
-        }
-    }
-
-    setTimeout(type, 520);
-}
-
-/**
- * Tab navigation between terminal windows
- */
-function initTabNavigation() {
-    const tabs = document.querySelectorAll('.tab-btn');
-    const sections = document.querySelectorAll('.terminal-window');
-
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            const targetId = tab.getAttribute('data-target');
-
-            tabs.forEach(t => t.classList.remove('active'));
-            sections.forEach(s => s.classList.remove('active'));
-
-            tab.classList.add('active');
-
-            const targetSection = document.getElementById(targetId);
-            if (targetSection) {
-                targetSection.classList.add('active');
-
-                if (targetId === 'skills') {
-                    animateProgressBars();
-                }
-                
-                // Theme-aware flash on tab switch
-                const isCyber = document.body.classList.contains('theme-cyberpunk');
-                targetSection.style.boxShadow = isCyber 
-                    ? '0 0 25px #00ff41, 0 0 40px #ff00aa, 0 0 55px #00ffff' 
-                    : '0 0 25px #00ff41, 0 0 40px #00ff41';
-                setTimeout(() => {
-                    if (targetSection.classList.contains('active')) {
-                        targetSection.style.boxShadow = '';
-                    }
-                }, 380);
-            }
-        });
-    });
-
-    // Keyboard support - ']' for tabs (avoid conflict with /)
-    document.addEventListener('keydown', (e) => {
-        if (e.key === ']' && document.activeElement.tagName === 'BODY') {
-            e.preventDefault();
-            const activeTab = document.querySelector('.tab-btn.active');
-            const nextTab = activeTab.nextElementSibling || tabs[0];
-            nextTab.click();
-        }
-    });
-}
-
-/**
- * Matrix Digital Rain Canvas Animation - theme-aware colors
- */
-function initMatrixRain() {
-    const canvas = document.getElementById('matrix-canvas');
-    if (!canvas) return;
-
-    const ctx = canvas.getContext('2d');
-
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789$#@%&*+-=<>?◉◈▓░█';
-    const charArray = chars.split('');
-
-    const fontSize = 14;
-    let columns = Math.floor(canvas.width / fontSize);
-    let drops = [];
-
-    function initDrops() {
-        drops = [];
-        for (let i = 0; i < columns; i++) {
-            drops[i] = Math.random() * -canvas.height;
-        }
-    }
-    initDrops();
-
-    let colorShift = 0;
-
-    function getThemeColors() {
-        const isCyber = document.body.classList.contains('theme-cyberpunk');
-        if (isCyber) {
-            // Cyberpunk: cycle green / pink / cyan
-            const cycle = colorShift % 3;
-            return cycle === 0 ? '#00ff41' : cycle === 1 ? '#ff00aa' : '#00ffff';
-        } else {
-            // Pure Matrix: mostly green with subtle variation
-            return (colorShift % 5 === 0) ? '#00cc33' : '#00ff41';
-        }
-    }
-
-    function draw() {
-        ctx.fillStyle = 'rgba(10, 10, 10, 0.075)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        const currentColor = getThemeColors();
-        ctx.fillStyle = currentColor;
-        ctx.font = `${fontSize}px 'Courier New', monospace`;
-
-        for (let i = 0; i < drops.length; i++) {
-            const text = charArray[Math.floor(Math.random() * charArray.length)];
-            ctx.fillText(text, i * fontSize, drops[i]);
-
-            if (drops[i] > canvas.height && Math.random() > 0.97) {
-                drops[i] = 0;
-            }
-            drops[i] += fontSize * 0.82;
+        const ctx = canvas.getContext('2d', { alpha: true });
+        
+        // Resize handler
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
         }
         
-        colorShift = (colorShift + 1) % 180;
-    }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
 
-    let animationFrame;
-    function animate() {
-        draw();
-        animationFrame = requestAnimationFrame(animate);
-    }
-    animate();
+        // Authentic Matrix characters (katakana + symbols)
+        const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789$#@%&*+-=<>?';
+        const charArray = chars.split('');
+        
+        const fontSize = 15;
+        let columns = Math.floor(canvas.width / fontSize);
+        let drops = Array(columns).fill(1);
 
-    const container = document.querySelector('.container');
-    if (container) {
-        container.addEventListener('mouseenter', () => {
-            canvas.style.opacity = '0.09';
-        });
-        container.addEventListener('mouseleave', () => {
-            canvas.style.opacity = '0.18';
-        });
-    }
+        function drawRain() {
+            // Fade trail effect
+            ctx.fillStyle = 'rgba(10, 10, 10, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    window.addEventListener('resize', () => {
-        columns = Math.floor(canvas.width / fontSize);
-        initDrops();
-    });
-}
+            ctx.fillStyle = '#00ff41';
+            ctx.font = `${fontSize}px 'Share Tech Mono', monospace`;
 
-/**
- * Animate progress bars when skills section is visible
- */
-function initProgressBarAnimation() {
-    const progressBars = document.querySelectorAll('#skills .progress-bar');
-    progressBars.forEach(bar => {
-        bar.style.width = '0%';
-    });
+            for (let i = 0; i < drops.length; i++) {
+                const text = charArray[Math.floor(Math.random() * charArray.length)];
+                const x = i * fontSize;
+                const y = drops[i] * fontSize;
 
-    const skillsSection = document.getElementById('skills');
-    if (skillsSection) {
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.attributeName === 'class' && skillsSection.classList.contains('active')) {
-                    setTimeout(() => {
-                        animateProgressBars();
-                    }, 160);
+                ctx.fillText(text, x, y);
+
+                // Reset drop randomly or when off screen
+                if (y > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
                 }
+                drops[i]++;
+            }
+        }
+
+        // Start animation
+        if (rainInterval) clearInterval(rainInterval);
+        rainInterval = setInterval(drawRain, 55);
+
+        // Pause rain when tab is hidden (performance)
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (rainInterval) {
+                    clearInterval(rainInterval);
+                    rainInterval = null;
+                }
+            } else if (!rainInterval && MATRIX_TERMINAL.rainActive) {
+                rainInterval = setInterval(drawRain, 55);
+            }
+        });
+
+        // Expose control
+        MATRIX_TERMINAL.stopRain = () => {
+            if (rainInterval) {
+                clearInterval(rainInterval);
+                rainInterval = null;
+            }
+            MATRIX_TERMINAL.rainActive = false;
+        };
+
+        MATRIX_TERMINAL.startRain = () => {
+            if (!rainInterval) {
+                rainInterval = setInterval(drawRain, 55);
+            }
+            MATRIX_TERMINAL.rainActive = true;
+        };
+
+        console.log('%c[MATRIX] Digital rain initialized', 'color:#00ff41');
+    }
+
+    // ============================================
+    // TYPEWRITER EFFECT
+    // ============================================
+    function initTypewriter() {
+        const el = document.getElementById('typewriter');
+        if (!el) return;
+
+        const messages = [
+            "INITIALIZING SECURE SESSION...",
+            "LOADING ENTERPRISE ARCHITECT PROFILE...",
+            "ACCESSING SKILL MATRICES...",
+            "CONNECTING TO M365 NODE...",
+            "SYSTEM READY. AWAITING INPUT."
+        ];
+
+        let msgIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let currentText = '';
+
+        function type() {
+            const fullText = messages[msgIndex];
+
+            if (isDeleting) {
+                currentText = fullText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                currentText = fullText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            el.textContent = currentText;
+
+            let typeSpeed = isDeleting ? 35 : 65;
+
+            if (!isDeleting && charIndex === fullText.length) {
+                typeSpeed = 1600; // pause at end
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                msgIndex = (msgIndex + 1) % messages.length;
+                typeSpeed = 420;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        // Start after short delay
+        setTimeout(type, 850);
+    }
+
+    // ============================================
+    // TAB NAVIGATION
+    // ============================================
+    function initTabs() {
+        const tabs = document.querySelectorAll('.tab-btn');
+        const windows = document.querySelectorAll('.terminal-window');
+
+        function switchTab(tabId) {
+            // Deactivate all
+            tabs.forEach(t => t.classList.remove('active'));
+            windows.forEach(w => w.classList.remove('active'));
+
+            // Activate target
+            const activeTab = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+            const activeWindow = document.getElementById(tabId);
+
+            if (activeTab) activeTab.classList.add('active');
+            if (activeWindow) {
+                activeWindow.classList.add('active');
+                
+                // Trigger progress animation when skills tab is shown
+                if (tabId === 'skills' && !progressAnimated) {
+                    setTimeout(animateProgressBars, 180);
+                }
+            }
+
+            currentTab = tabId;
+
+            // Subtle flash effect on tab switch
+            if (activeWindow) {
+                activeWindow.style.transition = 'none';
+                activeWindow.style.boxShadow = '0 0 0 3px rgba(0,255,65,0.4)';
+                setTimeout(() => {
+                    if (activeWindow) {
+                        activeWindow.style.transition = 'box-shadow 0.3s ease';
+                        activeWindow.style.boxShadow = '0 0 5px #00ff41, 0 0 10px #00ff41';
+                    }
+                }, 120);
+            }
+        }
+
+        // Click handlers
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                switchTab(tabId);
             });
         });
-        observer.observe(skillsSection, { attributes: true });
-    }
-}
 
-function animateProgressBars() {
-    const progressBars = document.querySelectorAll('#skills .progress-bar');
-    
-    progressBars.forEach((bar, index) => {
-        const targetWidth = bar.style.width || '70%';
-        
-        bar.style.transition = 'none';
-        bar.style.width = '0%';
-        void bar.offsetWidth;
-        
-        setTimeout(() => {
-            bar.style.transition = `width 1.25s cubic-bezier(0.2, 0.9, 0.3, 1) ${index * 75}ms`;
-            bar.style.width = targetWidth;
-        }, 45);
-    });
-}
-
-/**
- * Enhanced readability / high-contrast mode toggle
- */
-function initReadabilityToggle() {
-    const body = document.body;
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === '/' && document.activeElement.tagName === 'BODY') {
-            e.preventDefault();
-            toggleHighContrastMode();
-        }
-    });
-
-    console.log('%c[CYBERDECK] Press \"/\" to toggle enhanced readability / high-contrast mode.', 'color:#00ff41; font-size:9px');
-}
-
-function toggleHighContrastMode() {
-    const body = document.body;
-    const isEnabled = body.classList.toggle('high-contrast');
-
-    document.querySelectorAll('.status-dot').forEach(dot => {
-        const originalShadow = dot.style.boxShadow || '0 0 6px #00ff41';
-        const isCyber = body.classList.contains('theme-cyberpunk');
-        
-        dot.style.boxShadow = isEnabled 
-            ? (isCyber 
-                ? '0 0 22px #39ff14, 0 0 38px #ff00aa, 0 0 55px rgba(0,255,159,0.5)' 
-                : '0 0 22px #39ff14, 0 0 38px #00ff41')
-            : originalShadow;
-        
-        setTimeout(() => {
-            if (!body.classList.contains('high-contrast')) {
-                dot.style.boxShadow = isCyber 
-                    ? '0 0 6px #00ff41, 0 0 12px #00ffff' 
-                    : '0 0 6px #00ff41, 0 0 12px #00ff41';
+        // Keyboard navigation (] cycles tabs)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ']' || e.key === '}') {
+                e.preventDefault();
+                const tabIds = ['initiatives', 'experience', 'skills', 'certs', 'comms'];
+                let idx = tabIds.indexOf(currentTab);
+                idx = (idx + 1) % tabIds.length;
+                switchTab(tabIds[idx]);
             }
-        }, 720);
-    });
-
-    console.log(`%c[CYBERDECK] Enhanced readability mode: ${isEnabled ? 'ON' : 'OFF'}`, 'color:#00ff41; font-size:9px');
-}
-
-/**
- * Additional terminal + cyberpunk interactions
- */
-function initTerminalInteractions() {
-    const windows = document.querySelectorAll('.terminal-window');
-    
-    windows.forEach(window => {
-        window.addEventListener('click', (e) => {
-            if (e.target.tagName === 'A') return;
-
-            const isCyber = document.body.classList.contains('theme-cyberpunk');
-            
-            // Holographic scan flash (more intense in cyberpunk)
-            const flash = document.createElement('div');
-            flash.style.cssText = `
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: linear-gradient(
-                    to bottom,
-                    transparent 25%,
-                    ${isCyber ? 'rgba(255, 0, 170, 0.22)' : 'rgba(0, 255, 65, 0.12)'} 48%,
-                    ${isCyber ? 'rgba(0, 255, 255, 0.15)' : 'rgba(0, 255, 65, 0.08)'} 52%,
-                    transparent 75%
-                );
-                pointer-events: none;
-                z-index: 10;
-                animation: scanFlash 380ms ease-out forwards;
-            `;
-            
-            window.style.position = 'relative';
-            window.appendChild(flash);
-
-            setTimeout(() => {
-                flash.remove();
-            }, 400);
         });
-    });
 
-    // Dynamic styles for cyberpunk effects
-    if (!document.getElementById('matrix-dynamic-styles')) {
+        // Expose API
+        MATRIX_TERMINAL.switchTab = switchTab;
+    }
+
+    // ============================================
+    // ANIMATED PROGRESS BARS
+    // ============================================
+    function animateProgressBars() {
+        const bars = document.querySelectorAll('#skills .progress-bar');
+        
+        bars.forEach((bar, index) => {
+            const target = parseInt(bar.getAttribute('data-progress'), 10) || 75;
+            
+            // Staggered animation
+            setTimeout(() => {
+                bar.style.width = target + '%';
+                
+                // Add a small flash on completion
+                setTimeout(() => {
+                    bar.style.boxShadow = '0 0 12px #00ff41, 0 0 22px #00ff41';
+                    setTimeout(() => {
+                        if (bar) bar.style.boxShadow = '0 0 5px #00ff41, 0 0 10px #00ff41';
+                    }, 420);
+                }, 1350);
+            }, index * 110);
+        });
+
+        progressAnimated = true;
+    }
+
+    // ============================================
+    // CLICK INTERACTIONS & GLITCHES
+    // ============================================
+    function initInteractions() {
+        // Hero title glitch on click
+        const heroTitle = document.querySelector('.hero-title');
+        if (heroTitle) {
+            heroTitle.addEventListener('click', () => {
+                heroTitle.classList.add('matrix-glitch');
+                setTimeout(() => {
+                    heroTitle.classList.remove('matrix-glitch');
+                }, 420);
+                
+                // Randomly trigger rain boost
+                if (Math.random() > 0.6) {
+                    triggerRainBoost();
+                }
+            });
+        }
+
+        // Status bar click = scan effect
+        const statusBar = document.querySelector('.status-bar');
+        if (statusBar) {
+            statusBar.addEventListener('click', () => {
+                const flash = document.createElement('div');
+                flash.style.cssText = 'position:absolute;top:0;left:0;right:0;height:100%;background:rgba(0,255,65,0.15);pointer-events:none;z-index:10;';
+                statusBar.style.position = 'relative';
+                statusBar.appendChild(flash);
+                
+                setTimeout(() => flash.remove(), 180);
+                
+                // Trigger a quick matrix glitch on body
+                document.body.classList.add('matrix-glitch');
+                setTimeout(() => document.body.classList.remove('matrix-glitch'), 380);
+            });
+        }
+
+        // Terminal window click = subtle scan
+        document.querySelectorAll('.terminal-window').forEach(win => {
+            win.addEventListener('click', (e) => {
+                if (e.target.closest('.matrix-link') || e.target.closest('.tab-btn')) return;
+                
+                const scan = document.createElement('div');
+                scan.style.cssText = `
+                    position:absolute;top:0;left:0;right:0;height:3px;
+                    background:linear-gradient(transparent, #00ff41, transparent);
+                    opacity:0.6;pointer-events:none;z-index:20;
+                    animation: scanline-move 0.6s linear forwards;
+                `;
+                win.style.position = 'relative';
+                win.appendChild(scan);
+                
+                setTimeout(() => scan.remove(), 700);
+            });
+        });
+
+        // Add scanline animation dynamically
         const style = document.createElement('style');
-        style.id = 'matrix-dynamic-styles';
         style.textContent = `
-            @keyframes scanFlash {
-                0% { transform: translateY(-120%); opacity: 0.7; }
-                100% { transform: translateY(140%); opacity: 0; }
-            }
-            
-            .terminal-window {
-                transition: box-shadow 0.2s ease, filter 0.1s;
-            }
-            
-            .terminal-window:hover {
-                box-shadow: 0 0 18px #00ff41, 0 0 32px #ff00aa, 0 0 45px rgba(0,255,255,0.2);
-            }
-            
-            .cyber-text {
-                transition: text-shadow 0.15s;
+            @keyframes scanline-move {
+                0% { top: 0; }
+                100% { top: 100%; }
             }
         `;
         document.head.appendChild(style);
+
+        // Footer status click = easter egg hint
+        const footer = document.querySelector('.matrix-footer');
+        if (footer) {
+            footer.addEventListener('click', () => {
+                const status = footer.querySelector('.footer-status');
+                if (status) {
+                    status.style.transition = 'all .2s';
+                    status.style.color = '#ffffff';
+                    setTimeout(() => {
+                        if (status) status.style.color = '';
+                    }, 600);
+                }
+            });
+        }
     }
 
-    // Easter egg: Konami + typing triggers
-    let konamiCode = '';
-    const konamiSequence = 'arrowuparrowuparrowuparrowarrowleftarrowarrowrightarrowarrowleftarrowarrowrightarrowba';
-    
-    document.addEventListener('keydown', (e) => {
-        konamiCode += e.key.toLowerCase();
-        
-        if (konamiCode.length > 32) {
-            konamiCode = konamiCode.slice(-32);
-        }
-        
-        const lower = konamiCode.toLowerCase();
-        if (lower.includes('matrix') || lower.includes(konamiSequence) || lower.includes('cyberpunk') || lower.includes('jackin')) {
-            triggerMatrixGlitch(true);
-            konamiCode = '';
-        }
-    });
+    // ============================================
+    // RAIN BOOST (for interactions)
+    // ============================================
+    function triggerRainBoost() {
+        const canvas = document.getElementById('matrix-canvas');
+        if (!canvas || !MATRIX_TERMINAL.rainActive) return;
 
-    // Status indicator click - theme aware boost
-    const statusIndicator = document.querySelector('.status-indicator');
-    if (statusIndicator) {
-        statusIndicator.addEventListener('click', () => {
-            const isCyber = document.body.classList.contains('theme-cyberpunk');
-            
-            statusIndicator.style.transition = 'all 0.1s';
-            statusIndicator.style.transform = 'scale(0.92)';
-            statusIndicator.style.boxShadow = isCyber ? '0 0 25px #ff00aa' : '0 0 25px #00ff41';
-            
-            setTimeout(() => {
-                statusIndicator.style.transform = 'scale(1)';
-                statusIndicator.style.boxShadow = '';
-            }, 140);
-            
-            document.querySelectorAll('.status-dot').forEach(dot => {
-                dot.style.boxShadow = isCyber 
-                    ? '0 0 25px #ff00aa, 0 0 40px #00ffff' 
-                    : '0 0 25px #00ff41';
+        const ctx = canvas.getContext('2d');
+        const originalOpacity = canvas.style.opacity || '0.65';
+        
+        canvas.style.transition = 'opacity 0.1s';
+        canvas.style.opacity = '0.95';
+
+        // Temporarily speed up rain by clearing and redrawing faster
+        if (rainInterval) clearInterval(rainInterval);
+        
+        let boostCount = 0;
+        const boostInterval = setInterval(() => {
+            boostCount++;
+            if (boostCount > 9) {
+                clearInterval(boostInterval);
+                if (MATRIX_TERMINAL.rainActive) {
+                    rainInterval = setInterval(() => {
+                        // Re-run the draw function (closure captured)
+                        const ctx2 = canvas.getContext('2d');
+                        ctx2.fillStyle = 'rgba(10, 10, 10, 0.08)';
+                        ctx2.fillRect(0, 0, canvas.width, canvas.height);
+                        ctx2.fillStyle = '#00ff41';
+                        ctx2.font = `15px 'Share Tech Mono', monospace`;
+                        
+                        // Simplified redraw
+                        const cols = Math.floor(canvas.width / 15);
+                        for (let i = 0; i < cols; i++) {
+                            if (Math.random() > 0.6) {
+                                const char = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789$#@%&*+-=<>?'[Math.floor(Math.random() * 60)];
+                                ctx2.fillText(char, i * 15, Math.random() * canvas.height);
+                            }
+                        }
+                    }, 55);
+                }
+                canvas.style.opacity = originalOpacity;
+            }
+        }, 40);
+    }
+
+    // ============================================
+    // KEYBOARD SHORTCUTS & EASTER EGGS
+    // ============================================
+    function initKeyboard() {
+        let konami = [];
+        const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+
+        document.addEventListener('keydown', (e) => {
+            // Konami code
+            konami.push(e.key);
+            if (konami.length > konamiCode.length) konami.shift();
+
+            if (konami.join(',') === konamiCode.join(',')) {
+                konami = [];
+                triggerMatrixGlitch(true);
+                showEasterEggMessage('KONAMI CODE ACCEPTED — MATRIX ACCESS GRANTED');
                 setTimeout(() => {
-                    dot.style.boxShadow = isCyber 
-                        ? '0 0 6px #00ff41, 0 0 12px #00ffff' 
-                        : '0 0 6px #00ff41';
-                }, 650);
-            });
-            
-            // Trigger light rain boost
-            const canvas = document.getElementById('matrix-canvas');
-            if (canvas) {
-                canvas.style.transition = 'opacity 120ms';
-                canvas.style.opacity = '0.32';
-                setTimeout(() => canvas.style.opacity = '0.18', 850);
+                    document.body.style.transition = 'filter 1.2s';
+                    document.body.style.filter = 'hue-rotate(120deg) saturate(1.4)';
+                    setTimeout(() => {
+                        document.body.style.filter = '';
+                        document.body.style.transition = '';
+                    }, 1600);
+                }, 300);
+            }
+
+            // '/' = toggle high contrast readability
+            if (e.key === '/' && document.activeElement.tagName === 'BODY') {
+                e.preventDefault();
+                toggleHighContrastMode();
+            }
+
+            // 'r' = restart rain
+            if ((e.key === 'r' || e.key === 'R') && document.activeElement.tagName === 'BODY') {
+                e.preventDefault();
+                const canvas = document.getElementById('matrix-canvas');
+                if (canvas) {
+                    MATRIX_TERMINAL.stopRain && MATRIX_TERMINAL.stopRain();
+                    setTimeout(() => {
+                        MATRIX_TERMINAL.startRain && MATRIX_TERMINAL.startRain();
+                    }, 120);
+                }
+            }
+
+            // 'm' = trigger matrix glitch
+            if ((e.key === 'm' || e.key === 'M') && document.activeElement.tagName === 'BODY') {
+                e.preventDefault();
+                triggerMatrixGlitch();
             }
         });
+
+        // Global console hint
+        console.log('%c[MATRIX] Keyboard: ] = cycle tabs | / = high-contrast | r = restart rain | m = glitch | Konami code for surprise', 'color:#00aa22');
     }
 
-    // Random subtle cyberpunk corruption on hero title
-    const heroTitle = document.querySelector('.main-title h1');
-    if (heroTitle) {
-        setInterval(() => {
-            if (Math.random() < 0.08) {
-                const orig = heroTitle.textContent;
-                heroTitle.style.transition = 'none';
-                heroTitle.textContent = orig.split('').sort(() => Math.random() - 0.5).join('');
-                
-                setTimeout(() => {
-                    heroTitle.textContent = orig;
-                    heroTitle.style.transition = '';
-                }, 110);
-            }
-        }, 14000);
-    }
-
-    console.log('%c[CYBERDECK] Terminal initialized. Click HUD STYLE button or press "S" to switch themes. Type "matrix", "cyberpunk", or use Konami for glitch. Press "/" for readability.', 'color:#00ff41; font-size:9px');
-}
-
-/**
- * Easter egg: Matrix + Cyberpunk glitch effect (enhanced)
- */
-function triggerMatrixGlitch(intense = false) {
-    const body = document.body;
-    const isCyber = body.classList.contains('theme-cyberpunk');
-    
-    body.style.transition = 'filter 70ms';
-    body.style.filter = intense 
-        ? (isCyber ? 'hue-rotate(140deg) saturate(1.95) contrast(1.2)' : 'hue-rotate(120deg) saturate(1.9) contrast(1.15)') 
-        : (isCyber ? 'hue-rotate(95deg) saturate(1.6)' : 'hue-rotate(85deg) saturate(1.5)');
-
-    const allText = document.querySelectorAll('h1, h3, .role, .skill-name, .window-title');
-    allText.forEach(el => {
-        const original = el.textContent;
-        el.style.transition = 'none';
+    function triggerMatrixGlitch(intense = false) {
+        const body = document.body;
+        body.classList.add('matrix-glitch');
         
-        const glitchInterval = setInterval(() => {
-            if (Math.random() > (intense ? 0.35 : 0.55)) {
-                el.textContent = original.split('').sort(() => Math.random() - 0.5).join('');
-            }
-        }, intense ? 45 : 65);
-
-        setTimeout(() => {
-            clearInterval(glitchInterval);
-            el.textContent = original;
-            el.style.transition = '';
-        }, intense ? 580 : 720);
-    });
-
-    setTimeout(() => {
-        body.style.filter = 'none';
-        body.style.transition = '';
-    }, intense ? 780 : 920);
-
-    // Rain boost + pink flash
-    const canvas = document.getElementById('matrix-canvas');
-    if (canvas) {
-        canvas.style.transition = 'opacity 180ms';
-        canvas.style.opacity = intense ? '0.42' : '0.28';
-        
-        setTimeout(() => {
-            canvas.style.opacity = '0.18';
-        }, 1100);
-    }
-
-    // Flash all windows
-    document.querySelectorAll('.terminal-window').forEach(w => {
-        w.style.boxShadow = isCyber 
-            ? '0 0 30px #ff00aa, 0 0 50px #00ffff' 
-            : '0 0 30px #00ff41';
-        setTimeout(() => {
-            if (w.classList.contains('active')) w.style.boxShadow = '';
-        }, 650);
-    });
-}
-
-/**
- * Subtle random cyberpunk flicker on active windows
- */
-function initCyberpunkFlicker() {
-    setInterval(() => {
-        const active = document.querySelector('.terminal-window.active');
-        if (active && Math.random() < 0.12) {
-            active.style.transition = 'opacity 60ms';
-            active.style.opacity = '0.94';
+        if (intense) {
+            body.style.transition = 'transform 0.1s';
+            body.style.transform = 'translate(1px, -1px)';
             
             setTimeout(() => {
-                if (active) {
-                    active.style.opacity = '1';
-                    active.style.transition = '';
-                }
-            }, 90);
+                body.style.transform = 'translate(-1px, 1px)';
+            }, 80);
+            
+            setTimeout(() => {
+                body.style.transform = '';
+                body.style.transition = '';
+            }, 260);
         }
-    }, 5200);
-}
-
-// Expose a small API for debugging / future extensions
-window.MATRIX_TERMINAL = {
-    triggerGlitch: (intense) => triggerMatrixGlitch(intense || false),
-    switchTab: (tabName) => {
-        const tab = document.querySelector(`[data-target="${tabName}"]`);
-        if (tab) tab.click();
-    },
-    toggleReadability: () => {
-        const body = document.body;
-        body.classList.toggle('high-contrast');
-        console.log('%c[CYBERDECK] Readability toggled via API.', 'color:#00ff41; font-size:9px');
-    },
-    jackIn: () => {
-        const canvas = document.getElementById('matrix-canvas');
-        if (canvas) canvas.style.opacity = '0.45';
+        
         setTimeout(() => {
-            if (canvas) canvas.style.opacity = '0.18';
-            triggerMatrixGlitch(true);
-        }, 300);
-    },
-    switchStyle: () => {
-        const btn = document.getElementById('style-toggle');
-        if (btn) btn.click();
+            body.classList.remove('matrix-glitch');
+        }, intense ? 520 : 380);
     }
-};
+
+    function showEasterEggMessage(text) {
+        const msg = document.createElement('div');
+        msg.style.cssText = `
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: #001100; color: #00ff41; border: 1px solid #00ff41;
+            padding: 10px 22px; font-family: 'VT323', monospace; font-size: 15px;
+            box-shadow: 0 0 12px #00ff41; z-index: 99999; white-space: nowrap;
+            animation: fadeInOut 2.8s forwards;
+        `;
+        msg.textContent = text;
+        document.body.appendChild(msg);
+
+        setTimeout(() => {
+            if (msg && msg.parentNode) msg.parentNode.removeChild(msg);
+        }, 3000);
+    }
+
+    // ============================================
+    // HIGH CONTRAST READABILITY TOGGLE
+    // ============================================
+    function toggleHighContrastMode() {
+        const body = document.body;
+        const isHigh = body.classList.toggle('high-contrast');
+        
+        // Persist preference
+        try {
+            localStorage.setItem('matrix-high-contrast', isHigh ? '1' : '0');
+        } catch (e) {}
+
+        // Visual feedback
+        const flash = document.createElement('div');
+        flash.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,255,65,0.08);pointer-events:none;z-index:99998;';
+        document.body.appendChild(flash);
+        setTimeout(() => flash.remove(), 180);
+
+        console.log(`%c[MATRIX] High-contrast mode: ${isHigh ? 'ON' : 'OFF'}`, 'color:#00aa22');
+    }
+
+    function initReadabilityToggle() {
+        // Restore saved preference
+        try {
+            if (localStorage.getItem('matrix-high-contrast') === '1') {
+                document.body.classList.add('high-contrast');
+            }
+        } catch (e) {}
+
+        // Expose
+        MATRIX_TERMINAL.toggleHighContrast = toggleHighContrastMode;
+    }
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    function initialize() {
+        console.log('%c[MATRIX TERMINAL] Initializing Jaime López Portfolio...', 'color:#00ff41; font-family:monospace');
+
+        // Core systems
+        initMatrixRain();
+        initTypewriter();
+        initTabs();
+        initInteractions();
+        initKeyboard();
+        initReadabilityToggle();
+
+        // Boot sequence: show first tab + animate skills if visible
+        setTimeout(() => {
+            const firstWindow = document.getElementById('initiatives');
+            if (firstWindow) {
+                firstWindow.classList.add('active');
+            }
+            
+            // Auto-animate progress bars after a delay (even if not clicked)
+            setTimeout(() => {
+                const skillsSection = document.getElementById('skills');
+                if (skillsSection && skillsSection.classList.contains('active') && !progressAnimated) {
+                    animateProgressBars();
+                }
+            }, 1400);
+        }, 420);
+
+        // Welcome message in console
+        setTimeout(() => {
+            console.log('%c[MATRIX] Welcome to the grid. Press / for high-contrast mode. Try the Konami code.', 'color:#008822');
+        }, 2200);
+
+        // Global API exposure
+        window.MATRIX_TERMINAL = MATRIX_TERMINAL;
+        window.triggerMatrixGlitch = triggerMatrixGlitch;
+
+        // Mark ready
+        document.body.setAttribute('data-matrix-ready', 'true');
+    }
+
+    // Boot when DOM ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initialize);
+    } else {
+        initialize();
+    }
+
+})();

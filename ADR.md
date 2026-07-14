@@ -71,3 +71,16 @@
 * **Consequences:** 
   - Positive: Exact match to request. Pure Matrix experience gets the iconic falling Japanese characters rain. Cyberpunk theme stays distinct without the classic Matrix rain (uses its own neon overlays/grids instead). Lightweight, no JS changes, backward compatible.
   - Negative: Rain animation still runs in background when cyberpunk (minor CPU, but canvas is efficient and hidden). If stricter, could pause via JS on theme switch (future enhancement if needed).
+## 9. Complete Matrix Terminal Portfolio Implementation (Pure The Matrix Aesthetic)
+* **Date:** 2025-04-10
+* **Context:** User requested a sleek, interactive single-page personal portfolio and CV website with a strict "The Matrix" aesthetic (cyberpunk dark vibe, glowing green monospaced text, subtle falling digital rain elements in the background, retro-futuristic terminal windows) for Jaime López (Microsoft MVP and Enterprise Collaboration Architect). The existing source files were empty. All professional data must come from `data/curriculum-vitae-jaime.md`. Prior project history contained dual-theme experiments, but the current request demanded a focused, pure Matrix experience.
+* **Decision:** Re-implemented the entire site from scratch using pure vanilla HTML/CSS/JS (no frameworks). 
+  - `index.html`: Full semantic SPA with hero console, tabbed terminal windows matching exact section labels ([SYSTEM_INITIATIVES], [LOGGED_EXPERIENCE], etc.), and footer.
+  - `css/matrix.css`: Complete Matrix styling — phosphor green palette (#00ff41), VT323/Share Tech Mono fonts, terminal chrome, scanlines, CRT flicker, glitch keyframes, progress bars, readable-text layer, responsive grid.
+  - `js/matrix.js`: Canvas-based digital rain (authentic katakana + symbols), typewriter boot sequence, tab navigation (click + `]` key), staggered animated skill progress bars, click-to-scan interactions, Konami code + multiple easter eggs (`/`, `r`, `m`), high-contrast readability toggle.
+  - All content faithfully extracted and formatted from the CV file (initiatives, experience logs, skills with realistic %, certifications as clearances, comms links).
+  - Updated `reasoning.md` and appended this ADR entry.
+* **Consequences:** 
+  - Positive: Clean, self-contained, fast-loading, highly immersive "hacker terminal" experience. Perfect visual and data fidelity to the request. All prior best practices (canvas rain, tabs, typewriter, accessibility) preserved and enhanced. Easy to host statically.
+  - Negative: Content is static (manual sync if CV changes). Rain and effects are Matrix-only (no dual theme in this build to strictly honor the current request). Minor increase in file size due to rich CSS/JS but remains lightweight (<50KB total assets).
+

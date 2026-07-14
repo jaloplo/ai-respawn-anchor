@@ -3,31 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>J_LOPEZ // CYBERDECK // MATRIX NODE</title>
+    <title>JAIME LÓPEZ // MATRIX NODE</title>
     <link rel="stylesheet" href="css/matrix.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet">
 </head>
 <body class="theme-matrix">
-    <!-- Cyberpunk / Matrix HUD Top Bar -->
-    <div class="cyber-hud">
-        <div class="hud-left">
-            <span class="hud-item">J_LOPEZ_NODE</span>
-            <span class="hud-item accent">v4.2.7</span>
-            <span class="hud-item">EMEA_SECTOR</span>
-        </div>
-        <div class="hud-right">
-            <span class="hud-status">
-                <span class="hud-dot"></span>
-                <span class="hud-item">NETRUNNER ACTIVE</span>
-            </span>
-            <span class="hud-item">SYNC: 99.8%</span>
-            <span class="hud-item accent">NO ICE DETECTED</span>
-            <!-- NEW: Style Switcher HUD Button -->
-            <button id="style-toggle" class="hud-btn" title="Toggle between The Matrix and Cyberpunk styles">
-                <span class="toggle-label">STYLE: MATRIX</span>
-            </button>
-        </div>
-    </div>
-
     <!-- Matrix Digital Rain Background -->
     <div id="matrix-bg">
         <canvas id="matrix-canvas"></canvas>
@@ -35,94 +17,102 @@
 
     <!-- Main Container -->
     <div class="container">
-        <!-- Console Header (Hero Section) - Cyberpunk Jack-In -->
-        <header class="hero-terminal">
-            <div class="terminal-header">
-                <div class="terminal-controls">
-                    <span class="control red"></span>
-                    <span class="control yellow"></span>
-                    <span class="control green"></span>
+        <!-- Hero Console Header -->
+        <header class="hero-console">
+            <div class="terminal-chrome">
+                <div class="chrome-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
                 </div>
-                <div class="terminal-title">J_LOPEZ@CYBERDECK:~$ jack-in --matrix</div>
+                <div class="chrome-title">SYSTEM://JAIME_LOPEZ.MATRIX</div>
             </div>
-            <div class="terminal-body">
-                <div id="typewriter" class="typewriter"></div>
-                <div class="connection-status">CONNECTION SECURE // PHOSPHOR LINK ESTABLISHED <span class="blink">_</span></div>
+            <div class="hero-content">
+                <div class="status-bar">
+                    <span class="status-label">STATUS:</span>
+                    <span class="status-value online">ONLINE</span>
+                    <span class="status-label">SECTOR:</span>
+                    <span class="status-value">MADRID // EMEA</span>
+                </div>
                 
-                <div class="main-title">
-                    <h1 class="cyber-text">JAIME LÓPEZ</h1>
-                    <p class="subtitle">MICROSOFT MVP // ENTERPRISE COLLABORATION ARCHITECT</p>
+                <h1 class="hero-title">
+                    <span class="glitch" data-text="JAIME LÓPEZ">JAIME LÓPEZ</span>
+                </h1>
+                <p class="hero-subtitle">MICROSOFT MVP | ENTERPRISE COLLABORATION ARCHITECT</p>
+                
+                <div class="typewriter-container">
+                    <span id="typewriter" class="typewriter"></span>
+                    <span class="cursor">_</span>
                 </div>
-
-                <div class="status-indicator">
-                    <span class="status-dot"></span>
-                    STATUS: ACTIVE [EMEA_DIGITAL_WORKPLACE_ARCHITECT]
-                </div>
-
-                <div class="mission-objective">
-                    <span class="label">[MISSION_OBJECTIVE]</span>
-                    <p class="readable-text">“An enterprise architect operating in the high-ambiguity spaces of the matrix, specializing in mapping complex workflows, driving 0→1 production AI pipelines, and keeping cross-functional engineering teams tightly sequenced.”</p>
+                
+                <div class="mission-objective readable-text">
+                    <p>Enterprise architect and Microsoft MVP with two decades of experience leading complex, customer-facing technical deliveries. I operate best in high-ambiguity environments where success is measured solely by real-world impact and adoption.</p>
                 </div>
             </div>
         </header>
 
-        <!-- Navigation / Decryption Controls -->
+        <!-- Tab Navigation -->
         <nav class="terminal-nav">
-            <div class="nav-label">[DECRYPT_MODULES] // CYBERDECK ACCESS</div>
-            <div class="nav-tabs">
-                <button class="tab-btn active" data-target="initiatives">[SYSTEM_INITIATIVES]</button>
-                <button class="tab-btn" data-target="experience">[LOGGED_EXPERIENCE]</button>
-                <button class="tab-btn" data-target="skills">[SKILL_MATRICES]</button>
-                <button class="tab-btn" data-target="certs">[CERTIFICATIONS_&_ACCESS]</button>
-            </div>
+            <button class="tab-btn active" data-tab="initiatives">[SYSTEM_INITIATIVES]</button>
+            <button class="tab-btn" data-tab="experience">[LOGGED_EXPERIENCE]</button>
+            <button class="tab-btn" data-tab="skills">[SKILL_MATRICES]</button>
+            <button class="tab-btn" data-tab="certs">[CERTIFICATIONS_&_ACCESS]</button>
+            <button class="tab-btn" data-tab="comms">[COMMS_CHANNEL]</button>
         </nav>
 
-        <!-- Core Decrypted Data Sections -->
+        <!-- Data Sections -->
         <main class="data-sections">
-
-            <!-- [SYSTEM_INITIATIVES] -->
+            
+            <!-- SYSTEM INITIATIVES -->
             <section id="initiatives" class="terminal-window active">
                 <div class="window-header">
-                    <span class="window-title">[SYSTEM_INITIATIVES]</span>
-                    <span class="window-status">DECRYPTED // LIVE</span>
+                    <div class="window-title">[SYSTEM_INITIATIVES]</div>
+                    <div class="window-controls">
+                        <span class="ctrl"></span>
+                        <span class="ctrl"></span>
+                        <span class="ctrl"></span>
+                    </div>
                 </div>
                 <div class="window-body readable-text">
                     <div class="initiative">
-                        <h3>AI-Driven Release Automation</h3>
+                        <h3 class="section-sub">AI-Driven Release Automation</h3>
                         <p>Engineered and maintain an automated data and AI production pipeline that ingests daily Microsoft 365 Message Center logs to solve enterprise roadmap fatigue. The system leverages LLMs to parse, filter, and translate complex engineering updates into highly structured, actionable impact tiers (Critical Actions, Next Steps, General Track). Programmatically deploys this intelligence as a weekly technical digest directly to subscribers of Intranet from the Trenches every Monday morning at 8:30 AM, proving an end-to-end production AI lifecycle.</p>
-                        <div class="meta">PRODUCTION // LLM // M365_LOGS</div>
                     </div>
                     
                     <div class="initiative">
-                        <h3>ai-crafting-table</h3>
+                        <h3 class="section-sub">ai-crafting-table</h3>
                         <p>Designed and built an open-source, multi-agent framework utilizing TypeScript to automate full-stack application development, auto-generate codebase documentation, and propose software features. Leveraged the project internally within Ayesa to demonstrate practical AI engineering capability and champion operational leverage via automated development pipelines.</p>
-                        <div class="meta">OPEN_SOURCE // MULTI_AGENT // TYPESCRIPT</div>
                     </div>
                     
                     <div class="initiative">
-                        <h3>M365.AppContainers (PowerShell Module)</h3>
+                        <h3 class="section-sub">M365.AppContainers (PowerShell Module)</h3>
                         <p>Developed and published a specialized enterprise automation module to streamline the backend provisioning, administration, and modern container lifecycle management of Microsoft Loop, Designer, and Outlook Newsletters.</p>
-                        <div class="meta">GITHUB: <a href="https://github.com/jaloplo/m365.appcontainers" target="_blank">jaloplo/m365.appcontainers</a></div>
+                        <a href="https://github.com/jaloplo/m365.appcontainers" target="_blank" class="matrix-link">GITHUB: jaloplo/m365.appcontainers</a>
                     </div>
                     
                     <div class="initiative">
-                        <h3>me-spe-powershell-commands (PowerShell Module)</h3>
+                        <h3 class="section-sub">me-spe-powershell-commands (PowerShell Module)</h3>
                         <p>Developed and open-sourced a comprehensive repository of advanced PowerShell automation scripts and custom functions tailored for complex SharePoint enterprise migrations, administration, and tenant lifecycle management.</p>
-                        <div class="meta">GITHUB: <a href="https://github.com/jaloplo/me-spe-powershell-commands" target="_blank">jaloplo/me-spe-powershell-commands</a></div>
+                        <a href="https://github.com/jaloplo/me-spe-powershell-commands" target="_blank" class="matrix-link">GITHUB: jaloplo/me-spe-powershell-commands</a>
                     </div>
                 </div>
             </section>
 
-            <!-- [LOGGED_EXPERIENCE] -->
+            <!-- LOGGED EXPERIENCE -->
             <section id="experience" class="terminal-window">
                 <div class="window-header">
-                    <span class="window-title">[LOGGED_EXPERIENCE]</span>
-                    <span class="window-status">DECRYPTED</span>
+                    <div class="window-title">[LOGGED_EXPERIENCE]</div>
+                    <div class="window-controls">
+                        <span class="ctrl"></span>
+                        <span class="ctrl"></span>
+                        <span class="ctrl"></span>
+                    </div>
                 </div>
                 <div class="window-body readable-text">
                     <div class="log-entry">
-                        <div class="timestamp">TIMESTAMP: March 2026 - Present // Location: EMEA</div>
-                        <div class="role">EMEA Digital Workplace Architect – Collaboration at AYESA</div>
+                        <div class="log-timestamp">2026-03 // PRESENT</div>
+                        <div class="log-role">EMEA Digital Workplace Architect – Collaboration</div>
+                        <div class="log-company">AYESA</div>
                         <ul>
                             <li>Own the technical architecture, deployment strategy, and regional rollout of enterprise collaboration systems.</li>
                             <li>Run day-to-day execution and manage technical dependencies across distributed Identity, Endpoint, and local country IT teams.</li>
@@ -132,8 +122,9 @@
                     </div>
                     
                     <div class="log-entry">
-                        <div class="timestamp">TIMESTAMP: February 2025 - March 2026 // Location: Global</div>
-                        <div class="role">Global IT Infrastructure Workplace Technical Service Manager at AVOLTA</div>
+                        <div class="log-timestamp">2025-02 // 2026-03</div>
+                        <div class="log-role">Global IT Infrastructure Workplace Technical Service Manager</div>
+                        <div class="log-company">AVOLTA</div>
                         <ul>
                             <li>Led the critical initial phase of establishing and optimizing the core elements of the global IT collaboration workspace.</li>
                             <li>Owned the end-to-end scope definition of global workplace collaboration services.</li>
@@ -143,8 +134,9 @@
                     </div>
                     
                     <div class="log-entry">
-                        <div class="timestamp">TIMESTAMP: June 2016 - February 2025 // Location: Global</div>
-                        <div class="role">Workplace Experience Solution Architect & Team Leader at AVANADE</div>
+                        <div class="log-timestamp">2016-06 // 2025-02</div>
+                        <div class="log-role">Workplace Experience Solution Architect &amp; Team Leader</div>
+                        <div class="log-company">AVANADE</div>
                         <ul>
                             <li>Led the end-to-end technical delivery lifecycle for complex, large-scale enterprise collaboration platforms (250 to 55,000 users).</li>
                             <li>Led the 0→1 workflow mapping and end-to-end modernization of collaboration tools for a 50k+ user energy enterprise.</li>
@@ -152,145 +144,241 @@
                             <li>Spearheaded technical responses to RFPs/RFIs and presented complex architectural trade-offs to executive sponsors.</li>
                         </ul>
                     </div>
+                    
+                    <div class="log-entry">
+                        <div class="log-timestamp">2011-01 // 2016-05</div>
+                        <div class="log-role">SharePoint Software Architect &amp; Field Engineer</div>
+                        <div class="log-company">AVANADE</div>
+                        <ul>
+                            <li>Served as the core Software Architect for critical intranet deployments at Spain's leading financial and insurance institutions.</li>
+                            <li>Codified engineering best practices, optimized application performance, and established structured work methodologies (TFS/Scrum).</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="log-entry">
+                        <div class="log-timestamp">2004-08 // 2011-01</div>
+                        <div class="log-role">SharePoint Infrastructure &amp; Development Consultant</div>
+                        <div class="log-company">NETPOINT</div>
+                        <ul>
+                            <li>Designed and implemented scalable enterprise server farm architectures.</li>
+                            <li>Led core application development and end-to-end testing cycles for complex corporate intranets.</li>
+                        </ul>
+                    </div>
                 </div>
             </section>
 
-            <!-- [SKILL_MATRICES] -->
+            <!-- SKILL MATRICES -->
             <section id="skills" class="terminal-window">
                 <div class="window-header">
-                    <span class="window-title">[SKILL_MATRICES]</span>
-                    <span class="window-status">DECRYPTED</span>
+                    <div class="window-title">[SKILL_MATRICES]</div>
+                    <div class="window-controls">
+                        <span class="ctrl"></span>
+                        <span class="ctrl"></span>
+                        <span class="ctrl"></span>
+                    </div>
                 </div>
                 <div class="window-body readable-text">
-                    <div class="skill-matrix">
-                        <div class="skill-row">
-                            <span class="skill-name">AI_WORKFLOWS</span>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-label">TypeScript / Next.js / Node.js</div>
                             <div class="progress-container">
-                                <div class="progress-bar" style="width: 85%;"></div>
+                                <div class="progress-bar" data-progress="92"></div>
+                                <span class="progress-value">92%</span>
                             </div>
-                            <span class="skill-value">[█████████░] 85%</span>
                         </div>
-                        <div class="skill-row">
-                            <span class="skill-name">TYPESCRIPT</span>
+                        <div class="skill-item">
+                            <div class="skill-label">Azure AI / LLM Orchestration</div>
                             <div class="progress-container">
-                                <div class="progress-bar" style="width: 90%;"></div>
+                                <div class="progress-bar" data-progress="88"></div>
+                                <span class="progress-value">88%</span>
                             </div>
-                            <span class="skill-value">[██████████] 90%</span>
                         </div>
-                        <div class="skill-row">
-                            <span class="skill-name">NEXT.JS</span>
+                        <div class="skill-item">
+                            <div class="skill-label">Microsoft 365 / SharePoint</div>
                             <div class="progress-container">
-                                <div class="progress-bar" style="width: 80%;"></div>
+                                <div class="progress-bar" data-progress="95"></div>
+                                <span class="progress-value">95%</span>
                             </div>
-                            <span class="skill-value">[████████░░] 80%</span>
                         </div>
-                        <div class="skill-row">
-                            <span class="skill-name">AZURE_AI</span>
+                        <div class="skill-item">
+                            <div class="skill-label">.NET Core / C# / Azure</div>
                             <div class="progress-container">
-                                <div class="progress-bar" style="width: 75%;"></div>
+                                <div class="progress-bar" data-progress="90"></div>
+                                <span class="progress-value">90%</span>
                             </div>
-                            <span class="skill-value">[███████░░░] 75%</span>
                         </div>
-                        <div class="skill-row">
-                            <span class="skill-name">SHAREPOINT</span>
+                        <div class="skill-item">
+                            <div class="skill-label">Enterprise Architecture &amp; Delivery</div>
                             <div class="progress-container">
-                                <div class="progress-bar" style="width: 95%;"></div>
+                                <div class="progress-bar" data-progress="97"></div>
+                                <span class="progress-value">97%</span>
                             </div>
-                            <span class="skill-value">[██████████] 95%</span>
                         </div>
-                        <div class="skill-row">
-                            <span class="skill-name">.NET_CORE</span>
+                        <div class="skill-item">
+                            <div class="skill-label">PowerShell Automation</div>
                             <div class="progress-container">
-                                <div class="progress-bar" style="width: 85%;"></div>
+                                <div class="progress-bar" data-progress="85"></div>
+                                <span class="progress-value">85%</span>
                             </div>
-                            <span class="skill-value">[█████████░] 85%</span>
                         </div>
-                        <div class="skill-row">
-                            <span class="skill-name">LLM_ORCHESTRATION</span>
+                        <div class="skill-item">
+                            <div class="skill-label">AI Agent Frameworks</div>
                             <div class="progress-container">
-                                <div class="progress-bar" style="width: 70%;"></div>
+                                <div class="progress-bar" data-progress="80"></div>
+                                <span class="progress-value">80%</span>
                             </div>
-                            <span class="skill-value">[███████░░░] 70%</span>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-label">Cross-Functional Leadership</div>
+                            <div class="progress-container">
+                                <div class="progress-bar" data-progress="93"></div>
+                                <span class="progress-value">93%</span>
+                            </div>
                         </div>
                     </div>
+                    <div class="skill-note">* Progress values represent relative mastery in enterprise-scale deployments.</div>
                 </div>
             </section>
 
-            <!-- [CERTIFICATIONS_&_ACCESS] -->
+            <!-- CERTIFICATIONS & ACCESS -->
             <section id="certs" class="terminal-window">
                 <div class="window-header">
-                    <span class="window-title">[CERTIFICATIONS_&_ACCESS]</span>
-                    <span class="window-status">DECRYPTED</span>
+                    <div class="window-title">[CERTIFICATIONS_&_ACCESS]</div>
+                    <div class="window-controls">
+                        <span class="ctrl"></span>
+                        <span class="ctrl"></span>
+                        <span class="ctrl"></span>
+                    </div>
                 </div>
                 <div class="window-body readable-text">
-                    <div class="clearance">
-                        <div class="clearance-header">SECURITY_CLEARANCE: MVP</div>
-                        <div class="clearance-body">
-                            <strong>Microsoft Most Valuable Professional (MVP)</strong><br>
-                            Recognized for elite technical expertise, platform leadership, and community impact. Earned Jan 2025.
+                    <div class="cert-grid">
+                        <div class="cert-item clearance">
+                            <div class="cert-header">
+                                <span class="clearance-badge">TOP</span>
+                                <span class="cert-name">Microsoft Most Valuable Professional (MVP)</span>
+                            </div>
+                            <div class="cert-detail">Earned Jan 2025 • Elite technical expertise, platform leadership &amp; community impact</div>
                         </div>
-                    </div>
-                    
-                    <div class="clearance">
-                        <div class="clearance-header">SECURITY_CLEARANCE: AZURE_AI</div>
-                        <div class="clearance-body">
-                            <strong>Microsoft Certified: Azure AI Fundamentals</strong> (Earned Feb 2025)<br>
-                            <strong>Microsoft Certified: Developing Microsoft Azure Solutions</strong> (Earned May 2016)
+                        
+                        <div class="cert-item clearance">
+                            <div class="cert-header">
+                                <span class="clearance-badge">AI</span>
+                                <span class="cert-name">Microsoft Certified: Azure AI Fundamentals</span>
+                            </div>
+                            <div class="cert-detail">Earned Feb 2025</div>
                         </div>
-                    </div>
-                    
-                    <div class="clearance">
-                        <div class="clearance-header">SECURITY_CLEARANCE: AGILE</div>
-                        <div class="clearance-body">
-                            <strong>Scrum.org: Professional Scrum Master I</strong> (Earned May 2015)<br>
-                            <strong>Scrum.org: Professional Scrum Developer I</strong> (Earned Jul 2015)<br>
-                            <strong>Avanade: Avanade Scrum Project Manager</strong> (Earned Mar 2015)
+                        
+                        <div class="cert-item clearance">
+                            <div class="cert-header">
+                                <span class="clearance-badge">AZ</span>
+                                <span class="cert-name">Microsoft Certified: Developing Microsoft Azure Solutions</span>
+                            </div>
+                            <div class="cert-detail">Earned May 2016</div>
                         </div>
-                    </div>
-                    
-                    <div class="clearance">
-                        <div class="clearance-header">SECURITY_CLEARANCE: GOVERNANCE</div>
-                        <div class="clearance-body">
-                            <strong>Microsoft Certified: Information Protection and Compliance Administrator Associate</strong> (Earned Oct 2023)<br>
-                            <strong>Microsoft 365 Certified: Fundamentals</strong> (Earned May 2020)
+                        
+                        <div class="cert-item clearance">
+                            <div class="cert-header">
+                                <span class="clearance-badge">SCRUM</span>
+                                <span class="cert-name">Professional Scrum Master I (PSM I)</span>
+                            </div>
+                            <div class="cert-detail">Scrum.org • Earned May 2015</div>
+                        </div>
+                        
+                        <div class="cert-item clearance">
+                            <div class="cert-header">
+                                <span class="clearance-badge">SCRUM</span>
+                                <span class="cert-name">Professional Scrum Developer I (PSD I)</span>
+                            </div>
+                            <div class="cert-detail">Scrum.org • Earned Jul 2015</div>
+                        </div>
+                        
+                        <div class="cert-item clearance">
+                            <div class="cert-header">
+                                <span class="clearance-badge">MBA</span>
+                                <span class="cert-name">ThePowerMBA</span>
+                            </div>
+                            <div class="cert-detail">ThePowerBusinessSchool • Earned May 2023</div>
+                        </div>
+                        
+                        <div class="cert-item clearance">
+                            <div class="cert-header">
+                                <span class="clearance-badge">GOV</span>
+                                <span class="cert-name">Microsoft Certified: Information Protection and Compliance Administrator Associate</span>
+                            </div>
+                            <div class="cert-detail">Earned Oct 2023</div>
+                        </div>
+                        
+                        <div class="cert-item clearance">
+                            <div class="cert-header">
+                                <span class="clearance-badge">M365</span>
+                                <span class="cert-name">Microsoft 365 Certified: Fundamentals</span>
+                            </div>
+                            <div class="cert-detail">Earned May 2020</div>
                         </div>
                     </div>
                 </div>
             </section>
 
+            <!-- COMMS CHANNEL -->
+            <section id="comms" class="terminal-window">
+                <div class="window-header">
+                    <div class="window-title">[COMMS_CHANNEL]</div>
+                    <div class="window-controls">
+                        <span class="ctrl"></span>
+                        <span class="ctrl"></span>
+                        <span class="ctrl"></span>
+                    </div>
+                </div>
+                <div class="window-body readable-text">
+                    <div class="comms-grid">
+                        <div class="comm-item">
+                            <div class="comm-label">> BLOG</div>
+                            <a href="https://intranetfromthetrenches.substack.com" target="_blank" class="matrix-link">intranetfromthetrenches.substack.com</a>
+                        </div>
+                        <div class="comm-item">
+                            <div class="comm-label">> LINKEDIN</div>
+                            <a href="https://www.linkedin.com/in/jaimelopezlopez/?locale=en-US" target="_blank" class="matrix-link">linkedin.com/in/jaimelopezlopez</a>
+                        </div>
+                        <div class="comm-item">
+                            <div class="comm-label">> GITHUB</div>
+                            <a href="https://github.com/jaloplo" target="_blank" class="matrix-link">github.com/jaloplo</a>
+                        </div>
+                        <div class="comm-item">
+                            <div class="comm-label">> EMAIL</div>
+                            <a href="mailto:jaime.lopez.lopez@live.com" class="matrix-link">jaime.lopez.lopez@live.com</a>
+                        </div>
+                        <div class="comm-item">
+                            <div class="comm-label">> LOCATION</div>
+                            <span class="matrix-text">Madrid, Spain (Remote / Hybrid)</span>
+                        </div>
+                        <div class="comm-item">
+                            <div class="comm-label">> PHONE</div>
+                            <span class="matrix-text">+34 650 582 422</span>
+                        </div>
+                    </div>
+                    
+                    <div class="terminal-prompt">
+                        <span class="prompt">root@matrix:~$</span> 
+                        <span class="prompt-text">echo "Ready for high-impact collaboration opportunities"</span>
+                    </div>
+                </div>
+            </section>
+            
         </main>
 
-        <!-- [COMMS_CHANNEL] Footer -->
-        <footer class="comms-terminal">
-            <div class="terminal-header">
-                <span class="window-title">[COMMS_CHANNEL] // NETRUNNER LINKS</span>
-            </div>
-            <div class="window-body comms-body readable-text">
-                <div class="command-line">
-                    <span class="prompt">jlopez@matrix:~$</span> 
-                    <a href="https://intranetfromthetrenches.substack.com" target="_blank" class="terminal-link">cat blog.md</a> 
-                    <span class="comment">// Intranet from the Trenches</span>
+        <!-- Footer -->
+        <footer class="matrix-footer">
+            <div class="footer-content">
+                <div class="footer-status">
+                    <span class="matrix-text">MATRIX NODE v4.2.1</span> 
+                    <span class="status-dot"></span> 
+                    <span>CONNECTED</span>
                 </div>
-                <div class="command-line">
-                    <span class="prompt">jlopez@matrix:~$</span> 
-                    <a href="https://www.linkedin.com/in/jaimelopezlopez/" target="_blank" class="terminal-link">ssh linkedin</a> 
-                    <span class="comment">// Professional Network</span>
-                </div>
-                <div class="command-line">
-                    <span class="prompt">jlopez@matrix:~$</span> 
-                    <a href="https://github.com/jaloplo" target="_blank" class="terminal-link">git clone github</a> 
-                    <span class="comment">// Open Source Repos</span>
-                </div>
-                <div class="command-line">
-                    <span class="prompt">jlopez@matrix:~$</span> 
-                    <a href="mailto:jaime.lopez.lopez@live.com" class="terminal-link">mail -s "matrix-contact" jaime.lopez.lopez@live.com</a>
-                </div>
-                <div class="status-line">
-                    <span class="status-dot"></span> ALL CHANNELS SECURE // EMEA NODE ACTIVE // CYBERPUNK PROTOCOL ENGAGED
+                <div class="footer-copyright">
+                    © 2025 JAIME LÓPEZ — ALL RIGHTS IN THE MATRIX RESERVED
                 </div>
             </div>
         </footer>
-
     </div>
 
     <script src="js/matrix.js"></script>
