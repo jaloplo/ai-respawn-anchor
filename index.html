@@ -48,6 +48,14 @@
                 <div class="mission-objective readable-text">
                     <p>Enterprise architect and Microsoft MVP with two decades of experience leading complex, customer-facing technical deliveries. I operate best in high-ambiguity environments where success is measured solely by real-world impact and adoption.</p>
                 </div>
+
+                <!-- Prominent Node Link Button -->
+                <div class="hero-actions">
+                    <button id="node-link-btn" class="node-link-btn" aria-label="Establish secure Matrix node connection for professional contact">
+                        <span class="btn-text">ESTABLISH CONNECTION</span>
+                        <span class="btn-sub">SECURE MATRIX NODE LINK</span>
+                    </button>
+                </div>
             </div>
         </header>
 
@@ -57,7 +65,6 @@
             <button class="tab-btn" data-tab="experience">[LOGGED_EXPERIENCE]</button>
             <button class="tab-btn" data-tab="skills">[SKILL_MATRICES]</button>
             <button class="tab-btn" data-tab="certs">[CERTIFICATIONS_&_ACCESS]</button>
-            <button class="tab-btn" data-tab="comms">[COMMS_CHANNEL]</button>
         </nav>
 
         <!-- Data Sections -->
@@ -318,51 +325,6 @@
                     </div>
                 </div>
             </section>
-
-            <!-- COMMS CHANNEL -->
-            <section id="comms" class="terminal-window">
-                <div class="window-header">
-                    <div class="window-title">[COMMS_CHANNEL]</div>
-                    <div class="window-controls">
-                        <span class="ctrl"></span>
-                        <span class="ctrl"></span>
-                        <span class="ctrl"></span>
-                    </div>
-                </div>
-                <div class="window-body readable-text">
-                    <div class="comms-grid">
-                        <div class="comm-item">
-                            <div class="comm-label">> BLOG</div>
-                            <a href="https://intranetfromthetrenches.substack.com" target="_blank" class="matrix-link">intranetfromthetrenches.substack.com</a>
-                        </div>
-                        <div class="comm-item">
-                            <div class="comm-label">> LINKEDIN</div>
-                            <a href="https://www.linkedin.com/in/jaimelopezlopez/?locale=en-US" target="_blank" class="matrix-link">linkedin.com/in/jaimelopezlopez</a>
-                        </div>
-                        <div class="comm-item">
-                            <div class="comm-label">> GITHUB</div>
-                            <a href="https://github.com/jaloplo" target="_blank" class="matrix-link">github.com/jaloplo</a>
-                        </div>
-                        <div class="comm-item">
-                            <div class="comm-label">> EMAIL</div>
-                            <a href="mailto:jaime.lopez.lopez@live.com" class="matrix-link">jaime.lopez.lopez@live.com</a>
-                        </div>
-                        <div class="comm-item">
-                            <div class="comm-label">> LOCATION</div>
-                            <span class="matrix-text">Madrid, Spain (Remote / Hybrid)</span>
-                        </div>
-                        <div class="comm-item">
-                            <div class="comm-label">> PHONE</div>
-                            <span class="matrix-text">+34 650 582 422</span>
-                        </div>
-                    </div>
-                    
-                    <div class="terminal-prompt">
-                        <span class="prompt">root@matrix:~$</span> 
-                        <span class="prompt-text">echo "Ready for high-impact collaboration opportunities"</span>
-                    </div>
-                </div>
-            </section>
             
         </main>
 
@@ -379,6 +341,57 @@
                 </div>
             </div>
         </footer>
+    </div>
+
+    <!-- Dedicated Matrix Node Link Overlay -->
+    <div id="node-link-overlay" class="node-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="overlay-backdrop" aria-hidden="true"></div>
+        <div class="overlay-panel" aria-labelledby="overlay-title">
+            <div class="overlay-header">
+                <div class="overlay-title" id="overlay-title">SECURE NODE LINK // ESTABLISH CONNECTION</div>
+                <button class="overlay-close" aria-label="Close secure connection">×</button>
+            </div>
+            <div class="overlay-body">
+                <p class="overlay-intro readable-text">Direct encrypted comms to Jaime López. Professional contact channel activated. Copy details or follow links to initiate handshake.</p>
+                
+                <div class="node-contacts-grid">
+                    <div class="node-contact">
+                        <div class="contact-label">> EMAIL</div>
+                        <div class="contact-value">jaime.lopez.lopez@live.com</div>
+                        <button class="copy-btn" data-copy="jaime.lopez.lopez@live.com" aria-label="Copy email to clipboard">COPY</button>
+                    </div>
+                    
+                    <div class="node-contact">
+                        <div class="contact-label">> PHONE</div>
+                        <div class="contact-value">+34 650 582 422</div>
+                        <button class="copy-btn" data-copy="+34 650 582 422" aria-label="Copy phone to clipboard">COPY</button>
+                    </div>
+                    
+                    <div class="node-contact">
+                        <div class="contact-label">> LINKEDIN</div>
+                        <a href="https://www.linkedin.com/in/jaimelopezlopez/?locale=en-US" target="_blank" class="matrix-link contact-link">linkedin.com/in/jaimelopezlopez</a>
+                    </div>
+                    
+                    <div class="node-contact">
+                        <div class="contact-label">> GITHUB</div>
+                        <a href="https://github.com/jaloplo" target="_blank" class="matrix-link contact-link">github.com/jaloplo</a>
+                    </div>
+                    
+                    <div class="node-contact">
+                        <div class="contact-label">> BLOG</div>
+                        <a href="https://intranetfromthetrenches.substack.com" target="_blank" class="matrix-link contact-link">intranetfromthetrenches.substack.com</a>
+                    </div>
+                    
+                    <div class="node-contact">
+                        <div class="contact-label">> LOCATION</div>
+                        <span class="matrix-text contact-value">Madrid, Spain (Remote/Hybrid)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="overlay-footer">
+                <div class="matrix-text">TRANSMISSION SECURE • PRESS [ESC] OR CLICK OUTSIDE TO DISCONNECT</div>
+            </div>
+        </div>
     </div>
 
     <script src="js/matrix.js"></script>

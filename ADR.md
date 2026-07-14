@@ -84,3 +84,15 @@
   - Positive: Clean, self-contained, fast-loading, highly immersive "hacker terminal" experience. Perfect visual and data fidelity to the request. All prior best practices (canvas rain, tabs, typewriter, accessibility) preserved and enhanced. Easy to host statically.
   - Negative: Content is static (manual sync if CV changes). Rain and effects are Matrix-only (no dual theme in this build to strictly honor the current request). Minor increase in file size due to rich CSS/JS but remains lightweight (<50KB total assets).
 
+## 10. Dedicated Matrix "Node Link" Overlay
+* **Date:** 2025-04-11
+* **Context:** User requested a prominent "Establish Connection" button in the hero that triggers a full-screen comms overlay. Goal: make professional contact feel like entering a secure Matrix node, reinforcing the cyberpunk brand while ensuring comms are front-and-center for hirers. Must meet specific acceptance criteria around grid, copy-to-clipboard, keyboard/escape accessibility, and harmonious styling.
+* **Decision:** Extended the existing pure Matrix terminal portfolio (ADR #9) using vanilla stack:
+  - `index.html`: Added `.hero-actions` + `#node-link-btn` (distinct terminal button) + complete `#node-link-overlay` markup (backdrop, panel, contacts grid with copy buttons, links, footer).
+  - `js/matrix.js`: New `initNodeLinkOverlay()` with show/hide, clipboard (modern + fallback), thematic effects (glitch + rain boost on open), keyboard bindings (ESC close, 'c' open), focus management, and exposed API.
+  - `css/matrix.css`: New hero button styles (scan sweep, glows) + full overlay system (`.node-overlay`, grid contacts, scanline animations, copy states, responsive, accessibility focus).
+  - Preserved 100% of prior functionality (rain, tabs, typewriter, glitches, readability, etc.).
+  - Updated `reasoning.md` and appended this ADR entry.
+* **Consequences:** 
+  - Positive: Delivers memorable thematic engagement. Beautiful, accessible comms grid with instant copy. Button harmonizes perfectly with glitch/title effects. Keyboard-first UX. No new dependencies or regressions.
+  - Negative: Minor duplication of contact data (acceptable for dedicated overlay prominence). Small increase in CSS/JS surface but remains lightweight and performant.

@@ -259,6 +259,80 @@ body {
     color: var(--text-dim);
 }
 
+/* Prominent Node Link Button in Hero */
+.hero-actions {
+    margin-top: 28px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.node-link-btn {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 2px solid var(--matrix-green);
+    color: var(--matrix-green);
+    font-family: var(--font-terminal);
+    font-size: 15px;
+    padding: 14px 32px;
+    cursor: pointer;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    box-shadow: var(--glow);
+    overflow: hidden;
+    min-width: 260px;
+}
+
+.node-link-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 255, 65, 0.35),
+        transparent
+    );
+    transition: left 0.6s;
+}
+
+.node-link-btn:hover {
+    background: rgba(0, 255, 65, 0.08);
+    box-shadow: var(--glow-strong);
+    color: #fff;
+    border-color: #fff;
+}
+
+.node-link-btn:hover::before {
+    left: 250%;
+}
+
+.node-link-btn:active {
+    transform: translateY(1px);
+    box-shadow: 0 0 3px #00ff41;
+}
+
+.node-link-btn .btn-text {
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-shadow: var(--glow);
+}
+
+.node-link-btn .btn-sub {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--text-faint);
+    margin-top: 2px;
+}
+
 /* Terminal Navigation Tabs */
 .terminal-nav {
     display: flex;
@@ -675,6 +749,11 @@ body {
     .comms-grid {
         grid-template-columns: 1fr;
     }
+
+    .node-link-btn {
+        min-width: 100%;
+        padding: 12px 20px;
+    }
 }
 
 /* High Contrast / Accessibility Mode */
@@ -727,4 +806,272 @@ body::after {
     60% { transform: translate(-2px, 1px); }
     80% { transform: translate(2px, -1px); }
     100% { transform: translate(0); }
+}
+
+/* ============================================
+   DEDICATED MATRIX NODE LINK OVERLAY
+   Full-screen comms overlay with grid, copy buttons,
+   scanline effects, and thematic Matrix styling
+   ============================================ */
+
+.node-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.node-overlay.active {
+    display: flex;
+}
+
+.overlay-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 1;
+    /* Subtle scanline overlay on backdrop */
+    background-image: 
+        repeating-linear-gradient(
+            transparent,
+            transparent 3px,
+            rgba(0, 255, 65, 0.035) 3px,
+            rgba(0, 255, 65, 0.035) 5px
+        );
+}
+
+.overlay-panel {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 720px;
+    background: var(--bg-terminal);
+    border: 3px solid var(--border-green);
+    border-radius: 4px;
+    box-shadow: var(--glow-strong);
+    overflow: hidden;
+    animation: overlayEnter 0.28s ease forwards;
+}
+
+@keyframes overlayEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Overlay header with terminal chrome */
+.overlay-header {
+    background: #1a1a1a;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-green);
+    position: relative;
+}
+
+.overlay-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--matrix-green), transparent);
+    opacity: 0.4;
+}
+
+.overlay-title {
+    font-family: var(--font-terminal);
+    font-size: 16px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.overlay-close {
+    background: transparent;
+    border: 1px solid var(--border-green);
+    color: var(--matrix-green);
+    font-family: var(--font-terminal);
+    font-size: 22px;
+    line-height: 1;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.overlay-close:hover {
+    background: rgba(0, 255, 65, 0.1);
+    color: #fff;
+    border-color: #fff;
+    box-shadow: var(--glow);
+}
+
+/* Overlay body */
+.overlay-body {
+    padding: 28px 32px;
+    position: relative;
+}
+
+.overlay-intro {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+    max-width: 560px;
+    border-left: 2px solid var(--border-green);
+    padding-left: 14px;
+}
+
+/* Contacts Grid - beautiful formatted comms grid */
+.node-contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.node-contact {
+    background: rgba(0, 255, 65, 0.025);
+    border: 1px solid var(--border-green);
+    padding: 14px 16px;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.node-contact:hover {
+    background: rgba(0, 255, 65, 0.06);
+    box-shadow: var(--glow);
+}
+
+.contact-label {
+    font-family: var(--font-terminal);
+    font-size: 11px;
+    color: var(--text-faint);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+}
+
+.contact-value {
+    font-size: 15px;
+    color: var(--matrix-green);
+    font-family: var(--font-mono);
+    word-break: break-all;
+    margin-bottom: 8px;
+}
+
+.contact-link {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* Copy buttons */
+.copy-btn {
+    background: transparent;
+    border: 1px solid var(--border-green);
+    color: var(--matrix-green);
+    font-family: var(--font-terminal);
+    font-size: 11px;
+    padding: 4px 14px;
+    cursor: pointer;
+    letter-spacing: 1.5px;
+    transition: all 0.15s ease;
+}
+
+.copy-btn:hover {
+    background: var(--matrix-green);
+    color: var(--bg-black);
+    box-shadow: var(--glow);
+}
+
+.copy-btn.copied {
+    background: #00cc33;
+    color: #000;
+    border-color: #00cc33;
+}
+
+/* Overlay footer */
+.overlay-footer {
+    background: #1a1a1a;
+    padding: 10px 18px;
+    border-top: 1px solid var(--border-green);
+    font-size: 11px;
+    color: var(--text-faint);
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* Scanline effect inside overlay panel */
+.overlay-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        transparent,
+        transparent 4px,
+        rgba(0, 255, 65, 0.025) 4px,
+        rgba(0, 255, 65, 0.025) 7px
+    );
+    pointer-events: none;
+    z-index: 1;
+    animation: overlay-scan 4.5s linear infinite;
+}
+
+@keyframes overlay-scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(300%); }
+}
+
+/* Ensure readable text inside overlay */
+.node-overlay .readable-text {
+    line-height: var(--line-height-readable);
+}
+
+/* Responsive overlay */
+@media (max-width: 640px) {
+    .overlay-panel {
+        max-width: 100%;
+        margin: 10px;
+    }
+    
+    .overlay-body {
+        padding: 20px 18px;
+    }
+    
+    .node-contacts-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .overlay-title {
+        font-size: 14px;
+    }
+}
+
+/* Keyboard focus styles for accessibility */
+.copy-btn:focus-visible,
+.overlay-close:focus-visible,
+.node-link-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
 }

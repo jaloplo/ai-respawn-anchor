@@ -9,6 +9,7 @@
  * - Click interactions + subtle glitch effects
  * - Konami code + matrix easter eggs
  * - High contrast readability toggle
+ * - Dedicated Matrix Node Link Overlay (Establish Connection)
  */
 
 (function() {
@@ -26,6 +27,7 @@
     let currentTab = 'initiatives';
     let rainInterval = null;
     let progressAnimated = false;
+    let overlayOpen = false;
 
     // ============================================
     // MATRIX DIGITAL RAIN (Canvas)
@@ -380,6 +382,140 @@
     }
 
     // ============================================
+    // DEDICATED MATRIX NODE LINK OVERLAY
+    // ============================================
+    function initNodeLinkOverlay() {
+        const btn = document.getElementById('node-link-btn');
+        const overlay = document.getElementById('node-link-overlay');
+        const closeBtn = overlay ? overlay.querySelector('.overlay-close') : null;
+        const backdrop = overlay ? overlay.querySelector('.overlay-backdrop') : null;
+
+        if (!btn || !overlay) {
+            console.warn('[MATRIX] Node link overlay elements not found');
+            return;
+        }
+
+        // Open overlay
+        function showNodeOverlay() {
+            overlay.classList.add('active');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden'; // prevent background scroll
+            overlayOpen = true;
+
+            // Trigger subtle glitch + rain boost for thematic effect
+            setTimeout(() => {
+                document.body.classList.add('matrix-glitch');
+                setTimeout(() => document.body.classList.remove('matrix-glitch'), 380);
+            }, 80);
+
+            if (MATRIX_TERMINAL.rainActive) {
+                triggerRainBoost();
+            }
+
+            // Focus first copy button for accessibility
+            setTimeout(() => {
+                const firstCopy = overlay.querySelector('.copy-btn');
+                if (firstCopy) firstCopy.focus();
+            }, 320);
+
+            console.log('%c[MATRIX] Node link overlay opened', 'color:#00ff41');
+        }
+
+        // Close overlay
+        function hideNodeOverlay() {
+            overlay.classList.remove('active');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            overlayOpen = false;
+
+            // Subtle close feedback
+            setTimeout(() => {
+                if (btn) btn.focus();
+            }, 120);
+
+            console.log('%c[MATRIX] Node link overlay closed', 'color:#00aa22');
+        }
+
+        // Button click
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showNodeOverlay();
+        });
+
+        // Close button
+        if (closeBtn) {
+            closeBtn.addEventListener('click', hideNodeOverlay);
+        }
+
+        // Backdrop click (outside panel)
+        if (backdrop) {
+            backdrop.addEventListener('click', hideNodeOverlay);
+        }
+
+        // Click on panel itself does nothing (prevent close)
+        const panel = overlay.querySelector('.overlay-panel');
+        if (panel) {
+            panel.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        }
+
+        // Copy-to-clipboard handlers
+        overlay.querySelectorAll('.copy-btn').forEach(copyBtn => {
+            copyBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                const textToCopy = copyBtn.getAttribute('data-copy');
+                if (!textToCopy) return;
+
+                try {
+                    await navigator.clipboard.writeText(textToCopy);
+
+                    // Visual feedback: change text temporarily
+                    const originalText = copyBtn.textContent;
+                    copyBtn.textContent = 'COPIED';
+                    copyBtn.classList.add('copied');
+
+                    // Flash effect on contact
+                    const contact = copyBtn.closest('.node-contact');
+                    if (contact) {
+                        contact.style.transition = 'box-shadow 0.1s';
+                        contact.style.boxShadow = '0 0 0 3px #00ff41';
+                        setTimeout(() => {
+                            if (contact) contact.style.boxShadow = '';
+                        }, 420);
+                    }
+
+                    setTimeout(() => {
+                        if (copyBtn) {
+                            copyBtn.textContent = originalText;
+                            copyBtn.classList.remove('copied');
+                        }
+                    }, 1400);
+                } catch (err) {
+                    // Fallback for older browsers / no clipboard API
+                    console.warn('[MATRIX] Clipboard API failed, using fallback');
+                    const textarea = document.createElement('textarea');
+                    textarea.value = textToCopy;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+
+                    const originalText = copyBtn.textContent;
+                    copyBtn.textContent = 'COPIED';
+                    setTimeout(() => {
+                        if (copyBtn) copyBtn.textContent = originalText;
+                    }, 1400);
+                }
+            });
+        });
+
+        // Expose API
+        MATRIX_TERMINAL.showNodeLink = showNodeOverlay;
+        MATRIX_TERMINAL.hideNodeLink = hideNodeOverlay;
+    }
+
+    // ============================================
     // KEYBOARD SHORTCUTS & EASTER EGGS
     // ============================================
     function initKeyboard() {
@@ -428,10 +564,25 @@
                 e.preventDefault();
                 triggerMatrixGlitch();
             }
+
+            // ESC = close node overlay if open
+            if (e.key === 'Escape' || e.key === 'Esc') {
+                const overlay = document.getElementById('node-link-overlay');
+                if (overlay && overlay.classList.contains('active')) {
+                    e.preventDefault();
+                    MATRIX_TERMINAL.hideNodeLink && MATRIX_TERMINAL.hideNodeLink();
+                }
+            }
+
+            // 'c' or 'C' = quick open node link (when not typing)
+            if ((e.key === 'c' || e.key === 'C') && document.activeElement.tagName === 'BODY' && !overlayOpen) {
+                e.preventDefault();
+                MATRIX_TERMINAL.showNodeLink && MATRIX_TERMINAL.showNodeLink();
+            }
         });
 
         // Global console hint
-        console.log('%c[MATRIX] Keyboard: ] = cycle tabs | / = high-contrast | r = restart rain | m = glitch | Konami code for surprise', 'color:#00aa22');
+        console.log('%c[MATRIX] Keyboard: ] = cycle tabs | / = high-contrast | r = restart rain | m = glitch | c = node link | ESC = close overlay | Konami code for surprise', 'color:#00aa22');
     }
 
     function triggerMatrixGlitch(intense = false) {
@@ -520,6 +671,7 @@
         initInteractions();
         initKeyboard();
         initReadabilityToggle();
+        initNodeLinkOverlay();   // NEW: Node Link Overlay
 
         // Boot sequence: show first tab + animate skills if visible
         setTimeout(() => {
@@ -539,7 +691,7 @@
 
         // Welcome message in console
         setTimeout(() => {
-            console.log('%c[MATRIX] Welcome to the grid. Press / for high-contrast mode. Try the Konami code.', 'color:#008822');
+            console.log('%c[MATRIX] Welcome to the grid. Press / for high-contrast mode. Press C for Node Link. Try the Konami code.', 'color:#008822');
         }, 2200);
 
         // Global API exposure
