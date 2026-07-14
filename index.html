@@ -430,6 +430,27 @@
         </div>
     </div>
 
+    <!-- Initiative Image Popup Overlay (similar to Establish Connection) -->
+    <div id="initiative-image-overlay" class="image-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="overlay-backdrop image-backdrop" aria-hidden="true"></div>
+        <div class="overlay-panel image-panel" aria-labelledby="image-overlay-title">
+            <div class="overlay-header">
+                <div class="overlay-title" id="image-overlay-title">[INITIATIVE VISUALIZER]</div>
+                <button class="overlay-close image-close" aria-label="Close image viewer">×</button>
+            </div>
+            <div class="overlay-body image-body">
+                <img id="image-overlay-img" class="image-viewer" alt="Full size initiative visualization" />
+                <div id="image-overlay-meta" class="image-meta readable-text">
+                    <h4 id="image-overlay-title-text" class="image-title"></h4>
+                    <p id="image-overlay-desc" class="image-desc"></p>
+                </div>
+            </div>
+            <div class="overlay-footer">
+                <div class="matrix-text">SECURE VISUALIZATION • PRESS [ESC] OR CLICK OUTSIDE TO CLOSE</div>
+            </div>
+        </div>
+    </div>
+
     <script src="js/matrix.js"></script>
 </body>
 </html>

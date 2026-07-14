@@ -182,3 +182,23 @@
 * **Consequences:** 
   - Positive: Cleaner, border-free company logos. Balanced two-column initiative layout (text left, ~1/3 image right) with adapted focus for visual impact. Extremely subtle green overlay respects the phosphor aesthetic without overpowering text. Fully responsive (stacks on mobile). Strengthens "show, don't tell" while maintaining professional terminal feel. Zero regressions.
   - Negative: Minor HTML restructuring (acceptable). Slight CSS surface increase (still lightweight and maintainable via existing vars). Image cropping may hide edge details in some screenshots (intentional for focus).
+  
+## 17. Initiative Pictures Popup Overlay (Similar to "Establish Connection")
+* **Date:** 2025-04-21
+* **Context:** User requested that initiative pictures (the `.initiative-example` screenshots) appear in a dedicated popup window when clicked, modeled directly after the existing "Establish Connection" / Node Link overlay functionality. Goal: provide significantly better visualization (larger, focused, modal view) while maintaining the exact same immersive Matrix terminal UX, keyboard accessibility, thematic effects, and visual language.
+* **Decision:** 
+  - Added a new parallel overlay `#initiative-image-overlay` in `index.html` (structure mirrors `#node-link-overlay` exactly: backdrop, panel, header with title+close, body, footer).
+  - In `css/matrix.css`: New dedicated styles (`.image-overlay`, `.image-panel`, `.image-viewer`, `.image-meta`, etc.) reusing all existing overlay vars, glows, scanlines, animations, and terminal chrome. Made `.initiative-example` images `cursor: pointer`.
+  - In `js/matrix.js`: New `initInitiativeImagePopup()` module that:
+    - Attaches click handlers to every initiative image.
+    - Extracts title (`.section-sub`) + description (first `<p>`, truncated) from the DOM.
+    - Opens a full-screen modal with large contained image + metadata.
+    - Applies identical open effects (glitch + rain boost).
+    - Supports all close paths (close button, backdrop, ESC key, panel protection).
+    - Integrates with existing keyboard handler (ESC priority for image overlay).
+    - Exposes `MATRIX_TERMINAL.showInitiativeImage()` / `hideInitiativeImage()`.
+  - No changes to existing initiative flex layout, soft green layer, or any prior content.
+  - Updated `reasoning.md` and appended this ADR entry.
+* **Consequences:** 
+  - Positive: Initiative screenshots now deliver dramatically better visualization in a secure, thematic popup that feels consistent with the "Establish Connection" experience. Users get full-size focused views + context without leaving the terminal aesthetic. Discoverability improved via cursor + title hints. All prior features (rain, tabs, node overlay, layout refinements, etc.) 100% preserved. Lightweight vanilla implementation.
+  - Negative: Minor increase in JS surface area (one new init function) and CSS (overlay variant rules). Image popup is independent so no coupling risk. Slight extra DOM on load (acceptable).

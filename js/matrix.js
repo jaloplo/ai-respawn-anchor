@@ -9,6 +9,7 @@
  * - Konami code + matrix easter eggs
  * - High contrast readability toggle
  * - Dedicated Matrix Node Link Overlay (Establish Connection)
+ * - Initiative Image Popup Overlay (click images for full visualization)
  * 
  * NOTE: Skill matrices / progress bars removed per requirements.
  * Replaced with qualitative Capabilities Narrative section.
@@ -29,6 +30,7 @@
     let currentTab = 'initiatives';
     let rainInterval = null;
     let overlayOpen = false;
+    let imageOverlayOpen = false;
 
     // ============================================
     // MATRIX DIGITAL RAIN (Canvas)
@@ -487,6 +489,121 @@
     }
 
     // ============================================
+    // INITIATIVE IMAGE POPUP OVERLAY
+    // Similar UX to Node Link overlay for better visualization
+    // ============================================
+    function initInitiativeImagePopup() {
+        const overlay = document.getElementById('initiative-image-overlay');
+        const closeBtn = overlay ? overlay.querySelector('.image-close') : null;
+        const backdrop = overlay ? overlay.querySelector('.image-backdrop') : null;
+        const imgEl = document.getElementById('image-overlay-img');
+        const titleEl = document.getElementById('image-overlay-title-text');
+        const descEl = document.getElementById('image-overlay-desc');
+
+        if (!overlay || !imgEl || !titleEl || !descEl) {
+            console.warn('[MATRIX] Initiative image overlay elements not found');
+            return;
+        }
+
+        // Show popup with data
+        function showImagePopup(imgSrc, title, description) {
+            // Populate content
+            imgEl.src = imgSrc;
+            imgEl.alt = title || 'Initiative visualization';
+            titleEl.textContent = title || 'INITIATIVE VISUALIZATION';
+            descEl.textContent = description || '';
+
+            // Activate overlay
+            overlay.classList.add('active');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            imageOverlayOpen = true;
+
+            // Thematic effects (glitch + rain boost) like node link
+            setTimeout(() => {
+                document.body.classList.add('matrix-glitch');
+                setTimeout(() => document.body.classList.remove('matrix-glitch'), 380);
+            }, 80);
+
+            if (MATRIX_TERMINAL.rainActive) {
+                triggerRainBoost();
+            }
+
+            // Focus close button for accessibility
+            setTimeout(() => {
+                if (closeBtn) closeBtn.focus();
+            }, 280);
+
+            console.log('%c[MATRIX] Initiative image popup opened', 'color:#00ff41');
+        }
+
+        // Hide popup
+        function hideImagePopup() {
+            overlay.classList.remove('active');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            imageOverlayOpen = false;
+
+            // Clear image src to free memory (optional)
+            setTimeout(() => {
+                if (imgEl) imgEl.src = '';
+            }, 200);
+
+            console.log('%c[MATRIX] Initiative image popup closed', 'color:#00aa22');
+        }
+
+        // Attach click handlers to all initiative images
+        document.querySelectorAll('.initiative-example').forEach(img => {
+            img.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                const initiative = img.closest('.initiative');
+                if (!initiative) return;
+
+                const titleElInDom = initiative.querySelector('.section-sub');
+                const descElInDom = initiative.querySelector('p');
+
+                const title = titleElInDom ? titleElInDom.textContent.trim() : '';
+                let description = descElInDom ? descElInDom.textContent.trim() : '';
+
+                // Truncate description for popup if too long
+                if (description.length > 420) {
+                    description = description.substring(0, 417) + '...';
+                }
+
+                showImagePopup(img.src, title, description);
+            });
+
+            // Add visual hint that image is clickable (title attribute)
+            if (!img.getAttribute('title')) {
+                img.setAttribute('title', 'Click to view full size in secure visualizer');
+            }
+        });
+
+        // Close button
+        if (closeBtn) {
+            closeBtn.addEventListener('click', hideImagePopup);
+        }
+
+        // Backdrop click
+        if (backdrop) {
+            backdrop.addEventListener('click', hideImagePopup);
+        }
+
+        // Prevent close when clicking inside panel
+        const panel = overlay.querySelector('.image-panel');
+        if (panel) {
+            panel.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        }
+
+        // Expose API
+        MATRIX_TERMINAL.showInitiativeImage = (src, title, desc) => showImagePopup(src, title, desc);
+        MATRIX_TERMINAL.hideInitiativeImage = hideImagePopup;
+    }
+
+    // ============================================
     // KEYBOARD SHORTCUTS & EASTER EGGS
     // ============================================
     function initKeyboard() {
@@ -536,17 +653,22 @@
                 triggerMatrixGlitch();
             }
 
-            // ESC = close node overlay if open
+            // ESC = close overlays if open (node link or image popup)
             if (e.key === 'Escape' || e.key === 'Esc') {
-                const overlay = document.getElementById('node-link-overlay');
-                if (overlay && overlay.classList.contains('active')) {
+                const nodeOverlay = document.getElementById('node-link-overlay');
+                const imageOverlay = document.getElementById('initiative-image-overlay');
+
+                if (imageOverlay && imageOverlay.classList.contains('active')) {
+                    e.preventDefault();
+                    MATRIX_TERMINAL.hideInitiativeImage && MATRIX_TERMINAL.hideInitiativeImage();
+                } else if (nodeOverlay && nodeOverlay.classList.contains('active')) {
                     e.preventDefault();
                     MATRIX_TERMINAL.hideNodeLink && MATRIX_TERMINAL.hideNodeLink();
                 }
             }
 
             // 'c' or 'C' = quick open node link (when not typing)
-            if ((e.key === 'c' || e.key === 'C') && document.activeElement.tagName === 'BODY' && !overlayOpen) {
+            if ((e.key === 'c' || e.key === 'C') && document.activeElement.tagName === 'BODY' && !overlayOpen && !imageOverlayOpen) {
                 e.preventDefault();
                 MATRIX_TERMINAL.showNodeLink && MATRIX_TERMINAL.showNodeLink();
             }
@@ -642,7 +764,8 @@
         initInteractions();
         initKeyboard();
         initReadabilityToggle();
-        initNodeLinkOverlay();   // NEW: Node Link Overlay
+        initNodeLinkOverlay();   // Node Link Overlay
+        initInitiativeImagePopup(); // NEW: Initiative images open in popup
 
         // Boot sequence: show first tab (initiatives)
         setTimeout(() => {
@@ -654,7 +777,7 @@
 
         // Welcome message in console
         setTimeout(() => {
-            console.log('%c[MATRIX] Welcome to the grid. Press / for high-contrast mode. Press C for Node Link. Try the Konami code.', 'color:#008822');
+            console.log('%c[MATRIX] Welcome to the grid. Press / for high-contrast mode. Press C for Node Link. Click initiative images for full view. Try the Konami code.', 'color:#008822');
         }, 2200);
 
         // Global API exposure
