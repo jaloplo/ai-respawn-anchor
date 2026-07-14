@@ -202,3 +202,12 @@
 * **Consequences:** 
   - Positive: Initiative screenshots now deliver dramatically better visualization in a secure, thematic popup that feels consistent with the "Establish Connection" experience. Users get full-size focused views + context without leaving the terminal aesthetic. Discoverability improved via cursor + title hints. All prior features (rain, tabs, node overlay, layout refinements, etc.) 100% preserved. Lightweight vanilla implementation.
   - Negative: Minor increase in JS surface area (one new init function) and CSS (overlay variant rules). Image popup is independent so no coupling risk. Slight extra DOM on load (acceptable).
+  
+## 18. Hero Banner Nickname "Intranet from the Trenches" Integration
+* **Date:** 2025-04-22
+* **Context:** User (Jaime López) requested that his well-known "Intranet from the Trenches" nickname/brand appear in the hero banner. The goal is better identification by tech/enterprise audience who recognize him primarily through the technical blog rather than formal title alone. The nickname is already referenced throughout the CV and site (initiatives, capabilities, comms) but was missing from the primary hero impression area.
+* **Decision:** Added a new static `<p class="hero-nickname">INTRANET FROM THE TRENCHES</p>` element inside `.hero-content` (after `.hero-subtitle`, before typewriter) in `index.html`. Appended targeted CSS rules in `css/matrix.css` using existing terminal font vars, subtle border/background, uppercase styling, and hover glow to match Matrix aesthetic. No changes to JS, typewriter, glitch, CTA, or any other hero logic. Preserved full visual hierarchy and all prior features.
+* **Consequences:** 
+  - Positive: Provides instant brand recognition for the "Intranet from the Trenches" author in the most prominent section of the portfolio. Strengthens personal identification for the target tech audience. Clean, minimal addition that feels native to the terminal UI. Zero regressions to existing Matrix effects, layout, or accessibility.
+  - Negative: Slight increase in hero vertical space (acceptable; nickname is compact). Requires future manual sync if branding phrase changes.
+
