@@ -22,7 +22,7 @@
     // CONFIG & STATE
     // ============================================
     const MATRIX_TERMINAL = {
-        version: '4.2.1',
+        version: '1.0.0',
         theme: 'matrix',
         rainActive: true
     };
