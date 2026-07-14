@@ -126,3 +126,18 @@
 * **Consequences:** 
   - Positive: The entire page now feels like one continuous, immersive "secure Matrix terminal session". Stronger visual unity and professional polish while preserving 100% of prior functionality (rain, tabs, typewriter, progress, overlay, readability, glitches, responsive behavior, high-contrast mode).
   - Negative: Slightly increased CSS specificity in a few rules (still lightweight and maintainable). Footer now has more visual weight (intentional and positive for branding). No regressions or breaking changes.
+  
+## 13. Removal of Skill Matrices and Introduction of Capabilities Narrative
+* **Date:** 2025-04-15
+* **Context:** User requested complete removal of the quantitative [SKILL_MATRICES] tab and its percentage-based progress bars (Feature 1) because numeric skill bars create artificial quantification that is hard to self-assess and often dismissed by recruiters/hirers in senior architecture roles. This aligns the portfolio with qualitative strengths from the CV (leadership, high-ambiguity delivery, pattern codification). Feature 2 requires introducing a new "Capabilities Narrative" section sourcing content from the CV's "SKILLS & ABILITIES" and "LEADERSHIP & ENTERPRISE ALIGNMENT" sections. Feature 3 requires reordering tabs and updating keyboard navigation after removal to maintain intuitive flow (initiatives → experience → capabilities → certs).
+* **Decision:** 
+  - **index.html:** Deleted entire `<section id="skills">` block and its tab button; added new `[CAPABILITIES_NARRATIVE]` tab button and `<section id="capabilities">` with 6 concise CV-derived prose statements; reordered remaining tabs; updated typewriter messages.
+  - **css/matrix.css:** Removed all `.skills-grid`, `.progress-container`, `.progress-bar`, `.skill-*` rules and related animations; added minimal `.capability` styles for readable prose layout while preserving Matrix terminal aesthetic.
+  - **js/matrix.js:** Removed `progressAnimated` state, `animateProgressBars()` function, all skills-triggered animation logic, and references; updated `tabIds` array and `]` cycle logic; cleaned comments and boot sequence.
+  - Content for new section faithfully adapted from `data/curriculum-vitae-jaime.md`. All prior features (digital rain, typewriter, node overlay, high-contrast, glitches, Konami, unified chrome) preserved unchanged.
+  - Appended this ADR entry and created `reasoning.md`.
+* **Consequences:** 
+  - Positive: Portfolio now presents a more authentic, narrative-driven representation of capabilities. Removes misleading metrics and improves credibility/UX for executives and hiring decision-makers. Tab order and keyboard navigation remain intuitive with no dead references or console errors. New section integrates seamlessly with existing `initTabs()` logic.
+  - Negative: Loss of visual progress indicators (intentional and per explicit request). Requires future manual sync if CV qualitative statements change. No impact on performance or other features.
+
+

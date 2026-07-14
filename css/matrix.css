@@ -570,78 +570,21 @@ body {
     letter-spacing: 1px;
 }
 
-/* Skills */
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px;
+/* Capabilities Narrative (qualitative replacement for removed skill matrices) */
+.capability {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--text-faint);
 }
 
-.skill-item {
-    margin-bottom: 4px;
+.capability:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
 }
 
-.skill-label {
-    font-size: 13px;
-    margin-bottom: 6px;
-    color: var(--text-dim);
-}
-
-.progress-container {
-    position: relative;
-    height: 18px;
-    background: #1a1a1a;
-    border: 1px solid var(--border-green);
-    overflow: hidden;
-}
-
-.progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, var(--matrix-green-dark), var(--matrix-green));
-    width: 0;
-    transition: width 1.4s cubic-bezier(0.23, 1, 0.32, 1);
-    box-shadow: var(--glow);
-    position: relative;
-}
-
-.progress-bar::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,0.25),
-        transparent
-    );
-    animation: scan 2.5s linear infinite;
-}
-
-@keyframes scan {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(300%); }
-}
-
-.progress-value {
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 11px;
-    font-family: var(--font-terminal);
-    color: var(--bg-black);
-    font-weight: bold;
-    text-shadow: 0 0 2px rgba(255,255,255,0.6);
-}
-
-.skill-note {
-    font-size: 11px;
-    color: var(--text-faint);
-    margin-top: 16px;
-    font-style: italic;
+.capability p {
+    margin-bottom: 0;
 }
 
 /* Certifications */
@@ -817,7 +760,6 @@ body {
         text-align: left;
     }
     
-    .skills-grid,
     .cert-grid,
     .comms-grid {
         grid-template-columns: 1fr;
@@ -840,10 +782,6 @@ body {
     --border-green: #33ff66;
     --glow: 0 0 6px #33ff66, 0 0 14px #33ff66;
     --glow-strong: 0 0 10px #33ff66, 0 0 20px #33ff66, 0 0 30px #33ff66;
-}
-
-.high-contrast .progress-bar {
-    background: linear-gradient(90deg, #33ff66, #66ff99);
 }
 
 /* Subtle CRT flicker on body */

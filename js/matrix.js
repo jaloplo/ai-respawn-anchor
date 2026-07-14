@@ -4,12 +4,14 @@
  * - Digital rain canvas (Matrix style katakana)
  * - Typewriter effect on hero
  * - Tab navigation between terminal windows
- * - Animated skill progress bars
  * - Keyboard shortcuts
  * - Click interactions + subtle glitch effects
  * - Konami code + matrix easter eggs
  * - High contrast readability toggle
  * - Dedicated Matrix Node Link Overlay (Establish Connection)
+ * 
+ * NOTE: Skill matrices / progress bars removed per requirements.
+ * Replaced with qualitative Capabilities Narrative section.
  */
 
 (function() {
@@ -26,7 +28,6 @@
 
     let currentTab = 'initiatives';
     let rainInterval = null;
-    let progressAnimated = false;
     let overlayOpen = false;
 
     // ============================================
@@ -123,7 +124,7 @@
         const messages = [
             "INITIALIZING SECURE SESSION...",
             "LOADING ENTERPRISE ARCHITECT PROFILE...",
-            "ACCESSING SKILL MATRICES...",
+            "ACCESSING CAPABILITIES NARRATIVE...",
             "CONNECTING TO M365 NODE...",
             "SYSTEM READY. AWAITING INPUT."
         ];
@@ -183,11 +184,6 @@
             if (activeTab) activeTab.classList.add('active');
             if (activeWindow) {
                 activeWindow.classList.add('active');
-                
-                // Trigger progress animation when skills tab is shown
-                if (tabId === 'skills' && !progressAnimated) {
-                    setTimeout(animateProgressBars, 180);
-                }
             }
 
             currentTab = tabId;
@@ -217,7 +213,8 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === ']' || e.key === '}') {
                 e.preventDefault();
-                const tabIds = ['initiatives', 'experience', 'skills', 'certs', 'comms'];
+                // Updated tab order: initiatives → experience → capabilities → certs
+                const tabIds = ['initiatives', 'experience', 'capabilities', 'certs'];
                 let idx = tabIds.indexOf(currentTab);
                 idx = (idx + 1) % tabIds.length;
                 switchTab(tabIds[idx]);
@@ -226,32 +223,6 @@
 
         // Expose API
         MATRIX_TERMINAL.switchTab = switchTab;
-    }
-
-    // ============================================
-    // ANIMATED PROGRESS BARS
-    // ============================================
-    function animateProgressBars() {
-        const bars = document.querySelectorAll('#skills .progress-bar');
-        
-        bars.forEach((bar, index) => {
-            const target = parseInt(bar.getAttribute('data-progress'), 10) || 75;
-            
-            // Staggered animation
-            setTimeout(() => {
-                bar.style.width = target + '%';
-                
-                // Add a small flash on completion
-                setTimeout(() => {
-                    bar.style.boxShadow = '0 0 12px #00ff41, 0 0 22px #00ff41';
-                    setTimeout(() => {
-                        if (bar) bar.style.boxShadow = '0 0 5px #00ff41, 0 0 10px #00ff41';
-                    }, 420);
-                }, 1350);
-            }, index * 110);
-        });
-
-        progressAnimated = true;
     }
 
     // ============================================
@@ -673,20 +644,12 @@
         initReadabilityToggle();
         initNodeLinkOverlay();   // NEW: Node Link Overlay
 
-        // Boot sequence: show first tab + animate skills if visible
+        // Boot sequence: show first tab (initiatives)
         setTimeout(() => {
             const firstWindow = document.getElementById('initiatives');
             if (firstWindow) {
                 firstWindow.classList.add('active');
             }
-            
-            // Auto-animate progress bars after a delay (even if not clicked)
-            setTimeout(() => {
-                const skillsSection = document.getElementById('skills');
-                if (skillsSection && skillsSection.classList.contains('active') && !progressAnimated) {
-                    animateProgressBars();
-                }
-            }, 1400);
         }, 420);
 
         // Welcome message in console
