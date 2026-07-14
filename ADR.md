@@ -34,3 +34,40 @@
   - Positive: Significantly improved scanability and readability for dense content without breaking retro terminal feel. Subtle grid adds visual depth. Toggle provides user control and meets all acceptance criteria. Backward compatible.
   - Negative: Minor increase in CSS specificity; keyboard shortcut change may require user re-learning for tab navigation (documented in console). Grid overlay requires careful opacity tuning to avoid contrast loss.
 
+## 6. Cyberpunk + The Matrix Aesthetic Reshape
+* **Date:** 2025-04-07
+* **Context:** User requested to reshape and reimplement the style, layout and design to accomplish a Cyberpunk and The Matrix aesthetic. The existing implementation was a pure Matrix terminal (green phosphor, rain, retro chrome). Need to blend in Cyberpunk 2077 elements: neon magenta/pink/cyan accents, holographic chrome, glitches, CRT flicker, HUD overlays, intense layered glows, fragmented UI, while preserving core Matrix identity, all content, interactivity, and readability features.
+* **Decision:** Major visual and structural redesign across three files:
+  - `css/matrix.css`: Complete palette expansion with cyberpunk neons, new `.cyber-hud`, multi-glow variables, enhanced scanlines/grids, glitch keyframes, cyberware-style skills grid, access-node certs, dynamic progress bars.
+  - `index.html`: Added fixed cyberpunk HUD bar, updated titles/labels ("CYBERDECK", "NETRUNNER"), pink accent borders, `cyber-text` classes, status enhancements.
+  - `js/matrix.js`: Glitchy typewriter, hue-cycling rain canvas, tab flash effects, intense `triggerMatrixGlitch(intense)`, `initCyberpunkFlicker()`, random title corruption, expanded easter eggs ("cyberpunk", "jackin"), `jackIn()` API.
+  - Preserved all original sections, data fidelity, tab system, progress animation, '/' readability toggle (now with pink/cyan boosts).
+  - Updated `reasoning.md` and appended this ADR entry.
+* **Consequences:** 
+  - Positive: Dramatic immersive fusion of aesthetics. Much richer visual feedback, more easter eggs, stronger "netrunner in the matrix" feel. All prior functionality and content preserved. High user delight.
+  - Negative: Increased CSS/JS complexity (still vanilla and performant). Glitch effects require careful probability tuning to avoid distraction. HUD adds a small fixed element (acceptable for immersion).
+
+## 7. Dual-Theme System: The Matrix + Cyberpunk with HUD Style Switcher
+* **Date:** 2025-04-08
+* **Context:** User requested a new style based on Cyberpunk colors and tones, a new layout, and specifically a HUD button to switch from The Matrix style to the Cyberpunk one. Previous work had blended aesthetics but did not provide a clean toggleable dual-theme experience or distinct layout per theme.
+* **Decision:** Refactored the entire styling and interaction layer into a true dual-theme architecture:
+  - Default `theme-matrix` on `<body>` (pure phosphor green terminal).
+  - `.theme-cyberpunk` class applies full Cyberpunk 2077 palette (neon pink #ff00aa, cyan #00ffff, purple, red, yellow) + multi-glows.
+  - New Cyberpunk-only layout: CSS Grid on `.data-sections` (full-width initiatives/experience, side-by-side skills + certs on ≥960px desktop).
+  - Added fixed HUD button (`#style-toggle.hud-btn`) inside existing `.cyber-hud`.
+  - `js/matrix.js`: `initStyleSwitcher()`, theme-aware canvas rain (`getThemeColors()`), keyboard 'S' shortcut, visual feedback on switch (glitch + rain boost).
+  - All effects (tab flashes, scanlines, progress bars, glitches, status clicks) now adapt to current theme.
+  - Preserved 100% of prior content, tabs, typewriter, readability (/), easter eggs, and vanilla stack.
+  - Updated `index.html`, `css/matrix.css`, `js/matrix.js`, `reasoning.md`, and this ADR.
+* **Consequences:** 
+  - Positive: Clean separation of aesthetics. Users can instantly switch via prominent HUD button or 'S' key. Cyberpunk mode delivers distinctly new layout + intense neon experience while Matrix mode remains pure and classic. High delight and flexibility. No regressions.
+  - Negative: Increased CSS/JS surface area for theme overrides (still lightweight and performant). Rain now dynamically recolors (positive side-effect). Requires body class management.
+
+
+## 8. Matrix Rain Background Restricted to The Matrix Theme Only
+* **Date:** 2025-04-09
+* **Context:** User requested a background of Japanese characters falling from top to bottom (as in The Matrix movie) that appears *only* for The Matrix stylesheet/theme. The project already had a canvas-based digital rain (with katakana/Japanese chars) that was active in both dual themes (matrix + cyberpunk), with color cycling in cyberpunk.
+* **Decision:** Added a targeted CSS rule in `css/matrix.css` to hide `#matrix-bg` (the canvas container) exclusively under `.theme-cyberpunk`. The rain remains fully functional and visible only when `theme-matrix` (or no cyberpunk class) is active on `<body>`. No changes to JS rain logic or HTML structure needed, as visibility control via CSS cleanly enforces "Matrix stylesheet only". Preserved all prior dual-theme behavior, switcher, and effects.
+* **Consequences:** 
+  - Positive: Exact match to request. Pure Matrix experience gets the iconic falling Japanese characters rain. Cyberpunk theme stays distinct without the classic Matrix rain (uses its own neon overlays/grids instead). Lightweight, no JS changes, backward compatible.
+  - Negative: Rain animation still runs in background when cyberpunk (minor CPU, but canvas is efficient and hidden). If stricter, could pause via JS on theme switch (future enhancement if needed).

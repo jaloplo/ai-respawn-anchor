@@ -3,10 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>J_LOPEZ_NODE // MATRIX TERMINAL</title>
+    <title>J_LOPEZ // CYBERDECK // MATRIX NODE</title>
     <link rel="stylesheet" href="css/matrix.css">
 </head>
-<body>
+<body class="theme-matrix">
+    <!-- Cyberpunk / Matrix HUD Top Bar -->
+    <div class="cyber-hud">
+        <div class="hud-left">
+            <span class="hud-item">J_LOPEZ_NODE</span>
+            <span class="hud-item accent">v4.2.7</span>
+            <span class="hud-item">EMEA_SECTOR</span>
+        </div>
+        <div class="hud-right">
+            <span class="hud-status">
+                <span class="hud-dot"></span>
+                <span class="hud-item">NETRUNNER ACTIVE</span>
+            </span>
+            <span class="hud-item">SYNC: 99.8%</span>
+            <span class="hud-item accent">NO ICE DETECTED</span>
+            <!-- NEW: Style Switcher HUD Button -->
+            <button id="style-toggle" class="hud-btn" title="Toggle between The Matrix and Cyberpunk styles">
+                <span class="toggle-label">STYLE: MATRIX</span>
+            </button>
+        </div>
+    </div>
+
     <!-- Matrix Digital Rain Background -->
     <div id="matrix-bg">
         <canvas id="matrix-canvas"></canvas>
@@ -14,7 +35,7 @@
 
     <!-- Main Container -->
     <div class="container">
-        <!-- Console Header (Hero Section) -->
+        <!-- Console Header (Hero Section) - Cyberpunk Jack-In -->
         <header class="hero-terminal">
             <div class="terminal-header">
                 <div class="terminal-controls">
@@ -22,15 +43,15 @@
                     <span class="control yellow"></span>
                     <span class="control green"></span>
                 </div>
-                <div class="terminal-title">J_LOPEZ_NODE@MATRIX:~$</div>
+                <div class="terminal-title">J_LOPEZ@CYBERDECK:~$ jack-in --matrix</div>
             </div>
             <div class="terminal-body">
                 <div id="typewriter" class="typewriter"></div>
-                <div class="connection-status">Connection secure. <span class="blink">_</span></div>
+                <div class="connection-status">CONNECTION SECURE // PHOSPHOR LINK ESTABLISHED <span class="blink">_</span></div>
                 
                 <div class="main-title">
-                    <h1>JAIME LÓPEZ</h1>
-                    <p class="subtitle">Microsoft MVP // Enterprise Collaboration Architect</p>
+                    <h1 class="cyber-text">JAIME LÓPEZ</h1>
+                    <p class="subtitle">MICROSOFT MVP // ENTERPRISE COLLABORATION ARCHITECT</p>
                 </div>
 
                 <div class="status-indicator">
@@ -47,7 +68,7 @@
 
         <!-- Navigation / Decryption Controls -->
         <nav class="terminal-nav">
-            <div class="nav-label">[DECRYPT_MODULES]</div>
+            <div class="nav-label">[DECRYPT_MODULES] // CYBERDECK ACCESS</div>
             <div class="nav-tabs">
                 <button class="tab-btn active" data-target="initiatives">[SYSTEM_INITIATIVES]</button>
                 <button class="tab-btn" data-target="experience">[LOGGED_EXPERIENCE]</button>
@@ -63,7 +84,7 @@
             <section id="initiatives" class="terminal-window active">
                 <div class="window-header">
                     <span class="window-title">[SYSTEM_INITIATIVES]</span>
-                    <span class="window-status">DECRYPTED</span>
+                    <span class="window-status">DECRYPTED // LIVE</span>
                 </div>
                 <div class="window-body readable-text">
                     <div class="initiative">
@@ -242,7 +263,7 @@
         <!-- [COMMS_CHANNEL] Footer -->
         <footer class="comms-terminal">
             <div class="terminal-header">
-                <span class="window-title">[COMMS_CHANNEL]</span>
+                <span class="window-title">[COMMS_CHANNEL] // NETRUNNER LINKS</span>
             </div>
             <div class="window-body comms-body readable-text">
                 <div class="command-line">
@@ -265,7 +286,7 @@
                     <a href="mailto:jaime.lopez.lopez@live.com" class="terminal-link">mail -s "matrix-contact" jaime.lopez.lopez@live.com</a>
                 </div>
                 <div class="status-line">
-                    <span class="status-dot"></span> ALL CHANNELS SECURE // EMEA NODE ACTIVE
+                    <span class="status-dot"></span> ALL CHANNELS SECURE // EMEA NODE ACTIVE // CYBERPUNK PROTOCOL ENGAGED
                 </div>
             </div>
         </footer>
